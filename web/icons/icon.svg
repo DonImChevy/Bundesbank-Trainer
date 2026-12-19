@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <pattern id="k" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="2"/></pattern>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#17506b"/>
+  <rect width="512" height="512" rx="112" fill="url(#k)"/>
+  <text x="236" y="338" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="250" fill="#f6f1e4">q</text>
+  <text x="352" y="222" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="140" fill="#e2b75c">n</text>
+  <rect x="120" y="392" width="272" height="10" rx="5" fill="#e2b75c"/>
+</svg>
