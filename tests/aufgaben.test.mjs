@@ -5,7 +5,8 @@ import assert from "node:assert/strict";
 import katex from "../web/vendor/katex/katex.mjs";
 import { erzeuge } from "../web/js/aufgabe.js";
 import { TYP_IDS, ALLE_THEMEN, TYPEN } from "../web/js/module.js";
-import { pruefeFeld, bewerte, anzeige } from "../web/js/pruefen.js";
+import { pruefeFeld, bewerte, anzeige, toleranz } from "../web/js/pruefen.js";
+import { lies } from "../web/js/format.js";
 import { LESEN } from "../web/js/inhalte/lesen.js";
 import * as F from "../web/js/rechnen/fima.js";
 import * as S from "../web/js/rechnen/statistik.js";
@@ -28,7 +29,7 @@ for (const typ of TYP_IDS) {
           }
           assert.ok(Number.isFinite(f.wert), `${wo}: ${f.key} = ${f.wert}`);
           // Die angezeigte Musterlösung (gerundet) muss als richtig gelten.
-          const roh = anzeige(f).replace(/[^\d,.−-]/g, "");
+          const roh = anzeige(f).match(/[−-]?[\d.,]*\d/)[0];
           const p = pruefeFeld(f, f.art === "prozent" ? roh + "%" : roh);
           assert.ok(p.status === "exakt" || p.status === "richtig", `${wo}: Musterlösung ${f.key} „${anzeige(f)}“ → ${p.status}`);
           if (f.art === "wkt") assert.ok(f.wert >= 0 && f.wert <= 1, `${wo}: Wahrscheinlichkeit ${f.wert}`);
@@ -42,6 +43,17 @@ for (const typ of TYP_IDS) {
               assert.fail(`${wo}: KaTeX ${e.message}\n${s.f}`);
             }
           }
+        }
+        assert.ok(!a.neu, `${wo}: keine taugliche Aufgabe gefunden`);
+        // Typische Denkfehler dürfen nie als richtig gelten
+        for (const f of a.gefragt) {
+          for (const x of f.fallen || []) {
+            if (!Number.isFinite(x)) continue;
+            const roh = f.art === "prozent" ? `${(x * 100).toFixed(6)}%` : x.toFixed(6);
+            assert.equal(pruefeFeld(f, roh).status, "falsch", `${wo}: Denkfehler ${x} bei ${f.key} (Soll ${f.wert}) gilt als richtig`);
+          }
+          if (f.art === "wkt") assert.ok(f.wert >= 0.005 && f.wert <= 0.995, `${wo}: Wahrscheinlichkeit ${f.wert} zu klein/groß`);
+          if (f.nichtNull) assert.ok(Math.abs(f.wert) > 2 * toleranz(f), `${wo}: Entscheidung hängt an Rundung`);
         }
         assert.deepEqual(JSON.stringify(erzeuge(typ, seed, stufe)), JSON.stringify(a), `${wo}: reproduzierbar`);
       }
@@ -75,7 +87,7 @@ test("Prüfen: Eingabeformate und Toleranz", () => {
   assert.equal(pruefeFeld(e, "16288,95 €").status, "exakt");
   assert.equal(pruefeFeld(e, "16288.95").status, "exakt");
   assert.equal(pruefeFeld(e, "16.289").status, "richtig");
-  assert.equal(pruefeFeld(e, "16300").status, "richtig");
+  assert.equal(pruefeFeld(e, "16300").status, "falsch");   // 11 € daneben: kein Rundungsfehler mehr
   assert.equal(pruefeFeld(e, "16400").status, "falsch");
   assert.equal(pruefeFeld(e, "").status, "leer");
   assert.equal(pruefeFeld(e, "abc").status, "unlesbar");
@@ -93,6 +105,36 @@ test("Prüfen: Eingabeformate und Toleranz", () => {
   const b = bewerte({ gefragt: [e, p], kontrolle: [] }, { x: "16288,95", i: "7" });
   assert.equal(b.richtig, false);
   assert.equal(b.teil, 1);
+});
+
+test("Englisches und deutsches Zahlformat", () => {
+  const w = (t) => lies(t).werte;
+  assert.deepEqual(w("0.125"), [0.125]);
+  assert.deepEqual(w("1.645"), [1645, 1.645]);
+  assert.deepEqual(w("5,040"), [5.04, 5040]);
+  assert.deepEqual(w("1,234.56"), [1234.56]);
+  assert.deepEqual(w("1.234,56"), [1234.56]);
+  assert.deepEqual(w("308,915,776"), [308915776]);
+  assert.deepEqual(w("1.000.000"), [1000000]);
+  assert.deepEqual(w("12.5"), [12.5]);
+  assert.deepEqual(w(",5"), [0.5]);
+  assert.deepEqual(w("-3,42 €"), [-3.42]);
+  assert.deepEqual(w("1.23.4"), []);
+  assert.deepEqual(w("abc"), []);
+  assert.equal(pruefeFeld({ art: "zahl", wert: 1.645, stellen: 3, tol: 0.011 }, "1.645").status, "exakt");
+  assert.equal(pruefeFeld({ art: "ganz", wert: 5040 }, "5,040").status, "exakt");
+  assert.equal(pruefeFeld({ art: "euro", wert: 1234.56 }, "1,234.56").status, "exakt");
+  assert.equal(pruefeFeld({ art: "wkt", wert: 0.125 }, "0.125").status, "exakt");
+  assert.equal(pruefeFeld({ art: "euro", wert: 16288.95, basis: 10000 }, "16.289").status, "richtig");
+});
+
+test("Lesebeispiele sind aussagekräftig", () => {
+  for (const t of ALLE_THEMEN.filter((t) => t.typ)) {
+    const [seed, stufe] = LESEN[t.id].beispiel || [7, 1];
+    const a = erzeuge(t.typ, seed, stufe);
+    assert.ok(!/in einer Tag|1 Reklamationen/.test(a.text), `${t.id}: Text`);
+    for (const f of a.gefragt) if (f.art === "wkt") assert.ok(anzeige(f) !== "0,0000", `${t.id}: Beispiel mit 0,0000`);
+  }
 });
 
 test("Jedes aktive Thema hat einen Lesetext mit gültigen Formeln", () => {

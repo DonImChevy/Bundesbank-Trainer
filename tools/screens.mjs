@@ -26,8 +26,10 @@ for (const schema of ["light", "dark"]) {
   await page.goto(BASIS + "#/m/G1"); await page.waitForSelector(".themen"); await shot("modul");
   await page.goto(BASIS + "#/l/fm-kapitalwert"); await page.waitForSelector(".formeln"); await shot("lesen-kapitalwert");
   await page.goto(BASIS + "#/l/st-normal"); await page.waitForSelector(".formeln"); await shot("lesen-normal");
+  await page.goto(BASIS + "#/l/fm-rente"); await page.waitForSelector(".formeln"); await shot("lesen-rente");
+  await page.goto(BASIS + "#/u/fm-linear"); await page.waitForSelector(".aufgabe"); await shot("ueben-linear");
   await page.goto(BASIS + "#/u/fm-tilgung"); await page.waitForSelector(".aufgabe"); await shot("ueben");
-  await page.fill("input[data-feld]", "12345");
+  for (const i of await page.$$(".antwort > .feld input")) await i.fill("12345");
   await page.click("button[type=submit]");
   await page.waitForSelector(".urteil"); await shot("ueben-geprueft");
   await page.goto(BASIS + "#/u/st-normal"); await page.waitForSelector(".aufgabe");

@@ -112,6 +112,25 @@ test("Normalverteilung", () => {
   assert.equal(S.phiTabelle(-0.5), 0.3085);
   assert.equal(S.phiTabelle(2.33), 0.9901);
   nah(S.phiInvers(0.975), 1.959963985, 1e-8);
-  assert.equal(S.phiInversTabelle(0.95), 1.65);
-  assert.equal(S.phiInversTabelle(0.99), 2.33);
+  assert.equal(S.quantilKlausur(0.95), 1.645);
+  assert.equal(S.quantilKlausur(0.05), -1.645);
+  assert.equal(S.quantilKlausur(0.975), 1.96);
+  assert.equal(S.quantilKlausur(0.99), 2.33);
+  assert.equal(S.quantilKlausur(0.9), 1.28);
+  assert.equal(S.quantilKlausur(0.8), 0.84);
+  assert.equal(S.quantilKlausur(0.75), 0.67);
+  assert.equal(S.quantilKlausur(0.9999), 3.72);
+});
+
+test("Rentenrechnung und Tageszählung", () => {
+  nah(F.rentenendwert(1000, 0.05, 3), 3152.5, 1e-9);                 // ZW(5%;3;-1000)
+  nah(F.rentenendwert(1000, 0.05, 3, true), 3310.125, 1e-9);         // ZW(5%;3;-1000;;1)
+  nah(F.rentenbarwert(1000, 0.08, 5), 3992.710037, 1e-6);            // BW(8%;5;-1000)
+  nah(F.rentenbarwert(1000, 0.08, 5, true), 4312.126840, 1e-6);      // BW(8%;5;-1000;;1)
+  assert.equal(F.tage30360("2027-03-15", "2027-06-15"), 90);
+  assert.equal(F.tage30360("2027-01-10", "2027-03-05"), 55);
+  assert.equal(F.tage30360("2027-05-31", "2027-07-31"), 60);
+  assert.equal(F.tage30360("2027-11-20", "2028-02-10"), 80);
+  assert.equal(F.tageAct("2027-03-15", "2027-06-15"), 92);
+  nah(F.zinsenLinear(100000, 0.03, 92, 360), 766.666667, 1e-6);
 });

@@ -30,19 +30,48 @@ export const tp = (x, d = 2) => `${tzk(x * 100, d)}\\,\\%`;
 export const tq = (i) => tzk(1 + i, 6);
 
 /**
- * Eingabe lesen: "1.234,56", "1234,56", "1234.56", "12 %", "5,3e-2" → Zahl.
- * Gibt NaN zurück, wenn nichts Lesbares drinsteht. prozent: true, wenn ein %-Zeichen dabei war.
+ * Eingabe lesen – deutsches und englisches Zahlformat. Liefert alle plausiblen Lesarten:
+ * - ein Trennzeichen, 1–3 Ziffern (nicht „0“) davor und genau 3 danach („1.645“, „5,040“, „1.234“) → dezimal UND Tausender
+ * - sonst ein Trennzeichen → dezimal („0.125“, „12,5“)
+ * - mehrere gleiche Trennzeichen in 3er-Gruppen → Tausender („1.000.000“, „308,915,776“)
+ * - Punkt und Komma → das letzte ist das Dezimalzeichen, das andere trennt Tausender („1.234,56“, „1,234.56“)
+ * prozent: true, wenn ein %-Zeichen dabei war. wert = erste Lesart (NaN, wenn unlesbar).
  */
 export function lies(text) {
-  let s = String(text ?? "").trim().replace(/\s|€|\u00a0/g, "").replace(/−|–/g, "-");
+  let s = String(text ?? "").trim().replace(/[\s\u00a0\u202f'’€]/g, "").replace(/[−–]/g, "-");
   const prozent = s.endsWith("%");
   s = s.replace(/%$/, "");
-  if (!s) return { wert: NaN, prozent };
-  if (s.includes(",") && s.includes(".")) s = s.replace(/\./g, "").replace(",", ".");
-  else if (s.includes(",")) s = s.replace(",", ".");
-  else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
-  if (!/^-?(\d+\.?\d*|\.\d+)(e-?\d+)?$/i.test(s)) return { wert: NaN, prozent };
-  return { wert: Number(s), prozent };
+  const werte = lesarten(s);
+  return { wert: werte.length ? werte[0] : NaN, werte, prozent };
+}
+
+function lesarten(s) {
+  if (!s) return [];
+  const m = s.match(/^(-?)([\d.,]*)(e-?\d+)?$/i);
+  if (!m || !/\d/.test(m[2])) return [];
+  const [, vz, kern, exp = ""] = m;
+  const zahl = (t) => Number(vz + t + exp);
+  const punkte = (kern.match(/\./g) || []).length, kommas = (kern.match(/,/g) || []).length;
+  const gruppen = (t, z) => new RegExp(`^\\d{1,3}(\\${z}\\d{3})+$`).test(t);
+  if (!punkte && !kommas) return [zahl(kern)];
+  if (punkte && kommas) {
+    const dez = kern.lastIndexOf(".") > kern.lastIndexOf(",") ? "." : ",";
+    const tausend = dez === "." ? "," : ".";
+    const i = kern.lastIndexOf(dez);
+    const vor = kern.slice(0, i), nach = kern.slice(i + 1);
+    if (kern.split(dez).length > 2 || !/^\d*$/.test(nach) || !gruppen(vor, tausend)) return [];
+    return [zahl(vor.split(tausend).join("") + "." + nach)];
+  }
+  const z = punkte ? "." : ",";
+  if (punkte + kommas > 1) return gruppen(kern, z) ? [zahl(kern.split(z).join(""))] : [];
+  const [vor, nach] = kern.split(z);
+  if (!/^\d*$/.test(vor) || !/^\d*$/.test(nach) || (!vor && !nach)) return [];
+  const dezimal = zahl(`${vor || "0"}.${nach || "0"}`);
+  if (/^[1-9]\d{0,2}$/.test(vor) && nach.length === 3) {
+    const tausender = zahl(vor + nach);
+    return z === "," ? [dezimal, tausender] : [tausender, dezimal];
+  }
+  return [dezimal];
 }
 
 /** HTML-Sonderzeichen entschärfen */

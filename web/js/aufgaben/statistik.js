@@ -44,13 +44,13 @@ export function lage(r, stufe) {
     };
   }
   // Stufe 3: Häufigkeitstabelle
-  const werte = S.sortiert([...new Set(Array.from({ length: 6 }, () => r.int(0, 6)))]).slice(0, 5);
+  const werte = S.sortiert([...new Set(Array.from({ length: 6 }, () => r.int(1, 6)))]).slice(0, 5);
   while (werte.length < 4) werte.push(werte[werte.length - 1] + 1);
   const h = werte.map(() => r.int(2, 15)), n = S.summe(h);
   const alle = werte.flatMap((x, j) => Array(h[j]).fill(x));
   const m = S.mittelwert(alle), med = S.median(alle);
   return {
-    text: `Eine Bank zählt, wie viele Konten ihre Kunden haben:\n(Spalte „Anzahl Kunden“ = absolute Häufigkeit)\nBerechne das arithmetische Mittel und den Median der Kontenzahl.`,
+    text: `Eine Bank zählt, wie viele Konten ihre Kunden haben:\n(Zeile „Anzahl Kunden“ = absolute Häufigkeit)\nBerechne das arithmetische Mittel und den Median der Kontenzahl.`,
     tabelle: { kopf: ["Konten je Kunde", ...werte.map(String)], zeilen: [["Anzahl Kunden", ...h.map(String)]] },
     gefragt: [feld("m", "Arithmetisches Mittel", "zahl", m, { stellen: 2, tol: 0.006 }), feld("med", "Median", "zahl", med, { stellen: 1, tol: 0.001 })],
     kontrolle: [feld("n", "Anzahl Kunden n", "zahl", n, { stellen: 0, tol: 0 }), feld("sum", "Σ xᵢ · hᵢ", "zahl", S.summe(alle), { stellen: 0, tol: 0 })],
@@ -98,7 +98,7 @@ export function streuung(r, stufe) {
     return {
       text: `Tägliche Bargeldabhebungen an einem Automaten (in Tsd. €): ${liste(xs)}\nBerechne Varianz (÷ n), Standardabweichung und Variationskoeffizient. Nutze den Verschiebungssatz.`,
       tabelle,
-      gefragt: [feld("v", "Varianz", "zahl", v, { stellen: 2, tol: 0.006 }), feld("s", "Standardabweichung", "zahl", s, { stellen: 2, tol: 0.006 }), feld("vk", "Variationskoeffizient", "zahl", vk, { stellen: 4, tol: 0.0006 })],
+      gefragt: [feld("v", "Varianz", "zahl", v, { stellen: 2, tol: 0.006 }), feld("s", "Standardabweichung", "zahl", s, { stellen: 2, tol: 0.006 }), feld("vk", "Variationskoeffizient", "zahl", vk, { stellen: 4, tol: Math.max(0.0006, 0.006 / m) })],
       kontrolle: [feld("x2", "Mittelwert der Quadrate", "zahl", S.mittelwert(quadrate), { stellen: 2, tol: 0.006 })],
       loesung: [
         St("Verschiebungssatz: Varianz = Mittel der Quadrate minus Quadrat des Mittels.", `s^2 = \\overline{x^2} - \\bar{x}^2`),
@@ -118,8 +118,8 @@ export function streuung(r, stufe) {
     kontrolle: [feld("sq", "Summe der Abweichungsquadrate", "zahl", sq, { stellen: 0, tol: 0 })],
     loesung: [
       ...rechnung,
-      St("Stichprobenvarianz – geteilt durch n − 1, weil der Mittelwert selbst aus der Stichprobe geschätzt wurde:", `s^2 = \\frac{1}{n-1}\\sum (x_i - \\bar{x})^2 = \\frac{${sq}}{${n - 1}} = \\mathbf{${tz(v, 2)}}`),
-      St("Standardabweichung:", `s = \\sqrt{${tz(v, 4)}} = \\mathbf{${tz(s, 2)}}`),
+      St("Stichprobenvarianz – geteilt durch n − 1, weil der Mittelwert selbst aus der Stichprobe geschätzt wurde:", `s^{*2} = \\frac{1}{n-1}\\sum (x_i - \\bar{x})^2 = \\frac{${sq}}{${n - 1}} = \\mathbf{${tz(v, 2)}}`),
+      St("Standardabweichung:", `s^{*} = \\sqrt{${tz(v, 4)}} = \\mathbf{${tz(s, 2)}}`),
     ],
     merke: "÷ n: Beschreibung der vorliegenden Daten. ÷ (n − 1): Schätzung für die Grundgesamtheit. Achte in der Aufgabe auf das Signalwort.",
   };
@@ -233,7 +233,7 @@ export function wahrscheinlichkeit(r, stufe) {
     loesung: [
       ...total,
       St("Satz von Bayes – Anteil des „echten“ Pfades an allen Warnungen:", `P(A|W) = \\frac{P(A) \\cdot P(W|A)}{P(W)} = \\frac{${tz(pa * sens, 4)}}{${tz(pb, 4)}} = \\mathbf{${tz(bayes, 4)}}`),
-      St(`Nur rund ${pz(bayes, 0)} der Warnungen betreffen wirklich gefährdete Kredite – bei seltenen Ereignissen erzeugen schon wenige Fehlalarme viele falsche Treffer.`),
+      ...(bayes < 0.5 ? [St(`Nur rund ${pz(bayes, 0)} der Warnungen betreffen wirklich gefährdete Kredite – bei seltenen Ereignissen erzeugen schon wenige Fehlalarme viele falsche Treffer.`)] : [St(`Zum Vergleich: Ohne Warnung läge die Wahrscheinlichkeit nur bei ${pz(pa, 0)} – die Warnung erhöht sie auf rund ${pz(bayes, 0)}.`)]),
     ],
     merke: "Bayes = gesuchter Pfad ÷ alle Pfade, die zur Beobachtung führen.",
   };
@@ -241,7 +241,7 @@ export function wahrscheinlichkeit(r, stufe) {
 
 // ---------------------------------------------------------------- Diskrete Zufallsvariable
 export function zufallsvariable(r, stufe) {
-  const werte = S.sortiert([...new Set([0, r.int(1, 2), r.int(3, 4), r.int(5, 8)])]);
+  const werte = r.janein() ? [0, 1, 2, 3] : [0, 1, 2, 3, 4];
   let ps;
   do {
     const roh = werte.map(() => r.int(1, 9));
@@ -286,7 +286,7 @@ export function zufallsvariable(r, stufe) {
 
 // ---------------------------------------------------------------- Binomialverteilung
 export function binomial(r, stufe) {
-  const n = r.int(5, 12), p = r.stufe(5, 40, 5) / 100;
+  const n = r.int(5, 12), p = r.stufe(5, 25, 5) / 100;
   const ctx = `Ein Kreditportfolio besteht aus ${n} gleichartigen, unabhängigen Krediten. Jeder fällt im Jahr mit Wahrscheinlichkeit ${pz(p, 0)} aus. X = Anzahl der Ausfälle.`;
   const term = (k) => `\\binom{${n}}{${k}} \\cdot ${tzk(p, 2)}^{${k}} \\cdot ${tzk(1 - p, 2)}^{${n - k}}`;
   const voraus = St("X ist binomialverteilt (n unabhängige Versuche, je Erfolg/Misserfolg, gleiches p):", `P(X = k) = \\binom{n}{k} \\cdot p^k \\cdot (1-p)^{n-k}`);
@@ -332,12 +332,17 @@ export function binomial(r, stufe) {
 
 // ---------------------------------------------------------------- Poissonverteilung
 export function poisson(r, stufe) {
-  const ctx = r.wahl([["Reklamationen", "Tag"], ["Kartensperrungen", "Stunde"], ["Anrufe bei der Störungshotline", "Viertelstunde"]]);
+  const ctx = r.wahl([
+    { ein: "Reklamation", mehr: "Reklamationen", je: "pro Tag", in: "an einem Tag" },
+    { ein: "Kartensperrung", mehr: "Kartensperrungen", je: "pro Stunde", in: "in einer Stunde" },
+    { ein: "Anruf bei der Störungshotline", mehr: "Anrufe bei der Störungshotline", je: "pro Viertelstunde", in: "in einer Viertelstunde" },
+  ]);
+  const anzahl = (k) => `${k} ${k === 1 ? ctx.ein : ctx.mehr}`;
   const voraus = St("Seltene, unabhängige Ereignisse pro Zeiteinheit → Poissonverteilung:", `P(X = k) = \\frac{\\lambda^k}{k!} \\cdot e^{-\\lambda}`);
   if (stufe === 1) {
     const l = r.stufe(5, 60, 5) / 10, k = r.int(0, 4), w = S.poissonP(l, k);
     return {
-      text: `Im Mittel treten ${zahlKurz(l, 1)} ${ctx[0]} pro ${ctx[1]} auf (poissonverteilt).\nWie groß ist die Wahrscheinlichkeit für genau ${k} ${ctx[0]} in einer ${ctx[1]}?`,
+      text: `Im Mittel gibt es ${zahlKurz(l, 1)} ${ctx.mehr} ${ctx.je} (poissonverteilt).\nWie groß ist die Wahrscheinlichkeit für genau ${anzahl(k)} ${ctx.in}?`,
       gefragt: [feld("p", `P(X = ${k})`, "wkt", w)],
       kontrolle: [feld("e", "e^(−λ)", "zahl", Math.exp(-l), { stellen: 6 })],
       loesung: [voraus, St("Einsetzen:", `P(X = ${k}) = \\frac{${tzk(l, 1)}^{${k}}}{${k}!} \\cdot e^{-${tzk(l, 1)}} = \\frac{${tz(l ** k, 4)}}{${S.fakultaet(k)}} \\cdot ${tz(Math.exp(-l), 6)} = \\mathbf{${tz(w, 4)}}`)],
@@ -347,7 +352,7 @@ export function poisson(r, stufe) {
   if (stufe === 2) {
     const l = r.stufe(10, 50, 5) / 10, k = r.int(1, 3), w = S.poissonBis(l, k);
     return {
-      text: `Im Mittel treten ${zahlKurz(l, 1)} ${ctx[0]} pro ${ctx[1]} auf (poissonverteilt).\nWie groß ist die Wahrscheinlichkeit für höchstens ${k} ${ctx[0]} in einer ${ctx[1]}?`,
+      text: `Im Mittel gibt es ${zahlKurz(l, 1)} ${ctx.mehr} ${ctx.je} (poissonverteilt).\nWie groß ist die Wahrscheinlichkeit für höchstens ${anzahl(k)} ${ctx.in}?`,
       gefragt: [feld("p", `P(X ≤ ${k})`, "wkt", w)],
       kontrolle: Array.from({ length: k + 1 }, (_, j) => feld(`p${j}`, `P(X = ${j})`, "wkt", S.poissonP(l, j))),
       loesung: [
@@ -417,31 +422,40 @@ export function gleichverteilung(r, stufe) {
 }
 
 // ---------------------------------------------------------------- Normalverteilung
+/** μ, σ und ein x mit ganzzahligem Wert und z auf genau zwei Stellen; Bargeld nie negativ (σ ≤ μ/4) */
 function normalWerte(r) {
-  const sigma = r.wahl([4, 5, 8, 10, 20, 25, 40, 50]);
-  const mu = r.wahl([50, 100, 200, 250, 500, 1000, 1200]);
+  let mu, sigma;
+  do { sigma = r.wahl([4, 5, 8, 10, 20, 25, 40, 50]); mu = r.wahl([50, 100, 200, 250, 500, 1000, 1200]); } while (sigma * 4 > mu);
   let k;
   do k = r.int(-250, 250); while ((k * sigma) % 100 !== 0 || k === 0);
   return { mu, sigma, z: k / 100, x: mu + (k * sigma) / 100 };
 }
+/** Tabellenwert Φ(z) mit Rechenweg – bei negativem z über die Symmetrie */
+function phiTex(z) {
+  const w = S.phiTabelle(z);
+  return z < 0 ? `\\Phi(${tz(z, 2)}) = 1 - \\Phi(${tz(-z, 2)}) = 1 - ${tz(S.phiTabelle(-z), 4)} = ${tz(w, 4)}` : `\\Phi(${tz(z, 2)}) = ${tz(w, 4)}`;
+}
 export function normal(r, stufe) {
-  const ctx = (mu, s) => `Der tägliche Bargeldbedarf einer Filiale (in Tsd. €) ist normalverteilt mit μ = ${zahl(mu, 0)} und σ = ${zahl(s, 0)}.`;
+  // Gelegentlich wird die Varianz statt der Standardabweichung genannt – typische Klausurfalle
+  const mitVarianz = r.next() < 0.3;
+  const ctx = (mu, s) => `Der tägliche Bargeldbedarf X einer Filiale (in Tsd. €) ist normalverteilt mit μ = ${zahl(mu, 0)} und ${mitVarianz ? `Varianz σ² = ${zahl(s * s, 0)}` : `σ = ${zahl(s, 0)}`}.`;
+  const sigmaSchritt = (s) => (mitVarianz ? [St("Achtung, gegeben ist die Varianz – zuerst die Standardabweichung bilden:", `\\sigma = \\sqrt{${s * s}} = ${s}`)] : []);
   const stand = St("Standardisieren – jede Normalverteilung wird auf die Standardnormalverteilung zurückgeführt:", `z = \\frac{x - \\mu}{\\sigma}`);
+  const symm = (z) => (z < 0 ? " Negativer z-Wert: Die Tabelle enthält nur z ≥ 0, deshalb Φ(−z) = 1 − Φ(z)." : "");
   if (stufe === 1) {
     const { mu, sigma, z, x } = normalWerte(r);
     const w = S.phiTabelle(z);
     return {
       text: `${ctx(mu, sigma)}\nWie groß ist die Wahrscheinlichkeit, dass der Bedarf höchstens ${zahl(x, 0)} beträgt? (Φ-Tabelle verwenden)`,
-      gefragt: [feld("p", `P(X ≤ ${zahl(x, 0)})`, "wkt", w, { tol: 0.0011 })],
+      gefragt: [feld("p", `P(X ≤ ${zahl(x, 0)})`, "wkt", w, { tol: 0.0011, fallen: [1 - w] })],
       kontrolle: [feld("z", "z-Wert", "zahl", z, { stellen: 2, tol: 0.001 })],
       loesung: [
+        ...sigmaSchritt(sigma),
         stand,
         St("Einsetzen:", `z = \\frac{${x} - ${mu}}{${sigma}} = ${tz(z, 2)}`),
-        z < 0
-          ? St("Negativer z-Wert: Symmetrie nutzen, weil die Tabelle nur positive z enthält:", `\\Phi(${tz(z, 2)}) = 1 - \\Phi(${tz(-z, 2)}) = 1 - ${tz(S.phiTabelle(-z), 4)} = \\mathbf{${tz(w, 4)}}`)
-          : St("In der Tabelle ablesen:", `P(X \\le ${x}) = \\Phi(${tz(z, 2)}) = \\mathbf{${tz(w, 4)}}`),
+        St(`In der Tabelle ablesen.${symm(z)}`, `P(X \\le ${x}) = ${phiTex(z).replace(/= ([\d{},]+)$/, "= \\mathbf{$1}")}`),
       ],
-      merke: "Φ(−z) = 1 − Φ(z).",
+      merke: mitVarianz ? "σ² gegeben? Erst die Wurzel ziehen – sonst stimmt kein z-Wert." : "Φ(−z) = 1 − Φ(z).",
     };
   }
   if (stufe === 2) {
@@ -450,12 +464,14 @@ export function normal(r, stufe) {
       const w = 1 - S.phiTabelle(A.z);
       return {
         text: `${ctx(A.mu, A.sigma)}\nMit welcher Wahrscheinlichkeit liegt der Bedarf über ${zahl(A.x, 0)}?`,
-        gefragt: [feld("p", `P(X > ${zahl(A.x, 0)})`, "wkt", w, { tol: 0.0011 })],
+        gefragt: [feld("p", `P(X > ${zahl(A.x, 0)})`, "wkt", w, { tol: 0.0011, fallen: [1 - w] })],
         kontrolle: [feld("z", "z-Wert", "zahl", A.z, { stellen: 2, tol: 0.001 })],
         loesung: [
+          ...sigmaSchritt(A.sigma),
           stand,
           St("Einsetzen:", `z = \\frac{${A.x} - ${A.mu}}{${A.sigma}} = ${tz(A.z, 2)}`),
-          St("„Größer als“ über das Gegenereignis:", `P(X > ${A.x}) = 1 - \\Phi(${tz(A.z, 2)}) = 1 - ${tz(S.phiTabelle(A.z), 4)} = \\mathbf{${tz(w, 4)}}`),
+          St(`Tabellenwert.${symm(A.z)}`, phiTex(A.z)),
+          St("„Größer als“ über das Gegenereignis:", `P(X > ${A.x}) = 1 - ${tz(S.phiTabelle(A.z), 4)} = \\mathbf{${tz(w, 4)}}`),
         ],
         merke: "Die Tabelle liefert immer P(X ≤ x). Alles andere über 1 − … oder Differenzen.",
       };
@@ -467,27 +483,31 @@ export function normal(r, stufe) {
     const p1 = S.phiTabelle(z1), p2 = S.phiTabelle(z2), w = p2 - p1;
     return {
       text: `${ctx(A.mu, A.sigma)}\nWie groß ist die Wahrscheinlichkeit, dass der Bedarf zwischen ${zahl(x1, 0)} und ${zahl(x2, 0)} liegt?`,
-      gefragt: [feld("p", `P(${zahl(x1, 0)} ≤ X ≤ ${zahl(x2, 0)})`, "wkt", w, { tol: 0.0015 })],
+      gefragt: [feld("p", `P(${zahl(x1, 0)} ≤ X ≤ ${zahl(x2, 0)})`, "wkt", w, { tol: 0.0015, fallen: [p2 + p1, 1 - w] })],
       kontrolle: [feld("z1", "unterer z-Wert", "zahl", z1, { stellen: 2, tol: 0.001 }), feld("z2", "oberer z-Wert", "zahl", z2, { stellen: 2, tol: 0.001 })],
       loesung: [
+        ...sigmaSchritt(A.sigma),
         stand,
         St("Beide Grenzen standardisieren:", `z_1 = \\frac{${x1} - ${A.mu}}{${A.sigma}} = ${tz(z1, 2)} \\qquad z_2 = \\frac{${x2} - ${A.mu}}{${A.sigma}} = ${tz(z2, 2)}`),
-        St("Differenz der Verteilungsfunktion:", `P = \\Phi(${tz(z2, 2)}) - \\Phi(${tz(z1, 2)}) = ${tz(p2, 4)} - ${tz(p1, 4)} = \\mathbf{${tz(w, 4)}}`),
+        St(`Tabellenwerte.${symm(z1)}`, `\\begin{aligned}${phiTex(z2)} \\\\ ${phiTex(z1)}\\end{aligned}`),
+        St("Differenz der Verteilungsfunktion:", `P = ${tz(p2, 4)} - ${tz(p1, 4)} = \\mathbf{${tz(w, 4)}}`),
       ],
       merke: "Intervall = obere Grenze minus untere Grenze, beide als Φ-Wert.",
     };
   }
-  const mu = r.wahl([100, 200, 500, 1000]), sigma = r.wahl([10, 20, 25, 40, 50]);
+  let mu, sigma;
+  do { mu = r.wahl([100, 200, 500, 1000]); sigma = r.wahl([10, 20, 25, 40, 50]); } while (sigma * 4 > mu);
   const p = r.wahl([0.9, 0.95, 0.975, 0.99, 0.8, 0.75]);
-  const z = S.phiInversTabelle(p), x = mu + z * sigma;
+  const z = S.quantilKlausur(p), x = mu + z * sigma;
   return {
     text: `${ctx(mu, sigma)}\nWie viel Bargeld (in Tsd. €) muss die Filiale vorhalten, damit der Bedarf mit ${pz(p, 1)} Wahrscheinlichkeit gedeckt ist?`,
-    gefragt: [feld("x", "Bargeldbestand", "zahl", x, { stellen: 2, tol: sigma * 0.011, einheit: "Tsd. €" })],
-    kontrolle: [feld("z", "z-Wert (Quantil)", "zahl", z, { stellen: 2, tol: 0.011 })],
+    gefragt: [feld("x", "Bargeldbestand", "zahl", x, { stellen: 2, tol: sigma * 0.011, einheit: "Tsd. €", fallen: [mu - z * sigma] })],
+    kontrolle: [feld("z", "z-Wert (Quantil)", "zahl", z, { stellen: 3, tol: 0.011 })],
     loesung: [
-      St(`Gesucht ist x mit P(X ≤ x) = ${zahlKurz(p, 3)}. In der Tabelle das z mit Φ(z) = ${zahlKurz(p, 3)} suchen (rückwärts lesen):`, `\\Phi(z) = ${tzk(p, 3)} \\;\\Rightarrow\\; z \\approx ${tz(z, 2)}`),
-      St("Rücktransformation:", `x = \\mu + z \\cdot \\sigma = ${mu} + ${tz(z, 2)} \\cdot ${sigma} = \\mathbf{${tz(x, 2)}}`),
+      ...sigmaSchritt(sigma),
+      St(`Gesucht ist x mit P(X ≤ x) = ${zahlKurz(p, 3)}. In der Tabelle den Wert suchen, der ${zahlKurz(p, 3)} am nächsten kommt, und z ablesen (Tabelle rückwärts lesen)${p === 0.95 ? " – 0,95 liegt genau zwischen Φ(1,64) = 0,9495 und Φ(1,65) = 0,9505, deshalb z = 1,645" : ""}:`, `\\Phi(z) = ${tzk(p, 3)} \\;\\Rightarrow\\; z \\approx ${tzk(z, 3)}`),
+      St("Rücktransformation:", `x = \\mu + z \\cdot \\sigma = ${mu} + ${tzk(z, 3)} \\cdot ${sigma} = \\mathbf{${tz(x, 2)}}`),
     ],
-    merke: "Typische Quantile auswendig: z(0,95) ≈ 1,645, z(0,975) = 1,96, z(0,99) ≈ 2,33.",
+    merke: "Typische Quantile auswendig: z(0,90) ≈ 1,28, z(0,95) ≈ 1,645, z(0,975) = 1,96, z(0,99) ≈ 2,33.",
   };
 }

@@ -108,3 +108,22 @@ export function runde(x, d = 2) {
   const f = 10 ** d;
   return (Math.sign(x) * Math.round(Math.abs(x) * (1 + 4 * Number.EPSILON) * f)) / f;
 }
+
+// ---------------------------------------------------------------- Rentenrechnung
+/** Rentenendwert: r je Periode, nachschüssig (Zahlung am Periodenende) oder vorschüssig (am Anfang) */
+export const rentenendwert = (r, i, n, vorschuessig = false) => r * ref(i, n) * (vorschuessig ? 1 + i : 1);
+/** Rentenbarwert: heutiger Wert von n Zahlungen r */
+export const rentenbarwert = (r, i, n, vorschuessig = false) => r * rbf(i, n) * (vorschuessig ? 1 + i : 1);
+
+// ---------------------------------------------------------------- Tageszählung für lineare Zinsen
+const teile = (s) => s.split("-").map(Number);
+/**
+ * Deutsche kaufmännische Zinsmethode 30/360: jeder Monat 30 Tage, das Jahr 360 Tage, der 31. zählt als 30.
+ * (Sonderregeln zum Februarende hier bewusst nicht – die Aufgaben vermeiden diese Daten.)
+ */
+export function tage30360(von, bis) {
+  const [j1, m1, t1] = teile(von), [j2, m2, t2] = teile(bis);
+  return 360 * (j2 - j1) + 30 * (m2 - m1) + (Math.min(t2, 30) - Math.min(t1, 30));
+}
+/** act/360 (Euro-Geldmarkt, €STR, EURIBOR, Eurosystem): tatsächliche Tage, Jahr = 360 Tage */
+export const tageAct = (von, bis) => tageZwischen(von, bis);

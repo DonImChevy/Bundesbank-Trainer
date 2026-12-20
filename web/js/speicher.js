@@ -1,4 +1,5 @@
 // Lernstand in localStorage (nur auf diesem Gerät). Export/Import als JSON.
+import { GEN_VERSION } from "./aufgabe.js";
 const KEY = "bbt.v1";
 const LEER = () => ({ v: 1, tage: {}, typen: {}, fehler: [], gelesen: {}, einst: { ziel: 15, design: "auto" } });
 
@@ -31,7 +32,7 @@ export function erfasse(typ, seed, stufe, richtig) {
   ty.letzte = Date.now();
   const i = stat.fehler.findIndex((f) => f.typ === typ && f.seed === seed && f.stufe === stufe);
   if (richtig && i >= 0) stat.fehler.splice(i, 1);
-  if (!richtig && i < 0) stat.fehler.push({ typ, seed, stufe, t: Date.now() });
+  if (!richtig && i < 0) stat.fehler.push({ typ, seed, stufe, t: Date.now(), gv: GEN_VERSION });
   if (stat.fehler.length > 200) stat.fehler.shift();
   speichern();
 }

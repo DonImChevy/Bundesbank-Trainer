@@ -1,6 +1,6 @@
 // Service Worker: App offline verfügbar. Bei jeder Änderung VERSION erhöhen und neue Dateien in DATEIEN aufnehmen
 // (der Test tests/sw.test.mjs prüft, dass jede Datei unter web/ aufgeführt ist).
-const VERSION = "bbt-v1";
+const VERSION = "bbt-v2";
 const DATEIEN = [
   "./",
   "index.html",

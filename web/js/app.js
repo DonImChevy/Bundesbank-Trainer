@@ -125,7 +125,7 @@ function leseSeite(id) {
   const t = THEMA[id], l = LESEN[id];
   if (!t || !l) return startSeite();
   const m = MODUL[t.modul];
-  const bsp = erzeuge(t.typ, 7, 1);
+  const bsp = erzeuge(t.typ, ...(l.beispiel || [7, 1]));
   SP.gelesen(id);
   return `${kopf(esc(t.titel), `#/m/${t.modul}`, m.farbe)}
   <main class="seite lesen ${m.farbe}">
@@ -411,6 +411,7 @@ const AKTIONEN = {
   weiter: () => {
     sitzung.pos++;
     if (sitzung.pos < sitzung.liste.length) ladeAufgabe();
+    else if (updateWartet) meldung("Eine neue Version ist da – sie wird beim nächsten Seitenwechsel geladen.");
     render();
     window.scrollTo(0, 0);
     app.querySelector("input[data-feld]")?.focus({ preventScroll: true });
@@ -442,8 +443,10 @@ function pruefen(aufgegeben = false) {
   if (x.ergebnis) return;
   eingabenLesen();
   const b = bewerte(x.a, aufgegeben ? {} : x.eingaben);
-  if (!aufgegeben && b.haupt.every((e) => e.status === "leer")) {
-    meldung("Gib zuerst ein Ergebnis ein – oder tippe auf „Lösung zeigen“.");
+  if (!aufgegeben && b.haupt.some((e) => e.status === "leer")) {
+    meldung(b.haupt.every((e) => e.status === "leer")
+      ? "Gib zuerst ein Ergebnis ein – oder tippe auf „Lösung zeigen“."
+      : "Es fehlt noch eine Antwort – fülle alle Felder aus (Zwischenwerte sind freiwillig).");
     return;
   }
   x.ergebnis = { ...b, aufgegeben };
@@ -494,6 +497,7 @@ window.addEventListener("hashchange", () => {
   }
   render();
   window.scrollTo(0, 0);
+  updateEinspielen();
 });
 
 // ---------------------------------------------------------------- Design, Meldungen, Service Worker
@@ -514,6 +518,12 @@ function meldung(text) {
 }
 
 let swVersion = null;
+let updateWartet = false, neuGeladen = false;
+/** Neue Version laden – aber nie mitten in einer Übung; sonst beim nächsten Seitenwechsel */
+function updateEinspielen() {
+  const laeuft = sitzung && sitzung.pos < sitzung.liste.length;
+  if (updateWartet && !laeuft && !neuGeladen) { neuGeladen = true; location.reload(); }
+}
 function versionZeigen() {
   const el = app.querySelector("[data-version]");
   if (el) el.textContent = swVersion || "–";
@@ -525,13 +535,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
   }).catch(() => {});
   navigator.serviceWorker.addEventListener("message", (e) => { if (e.data?.version) { swVersion = e.data.version; versionZeigen(); } });
-  let neuGeladen = false;
-  navigator.serviceWorker.addEventListener("controllerchange", () => {
-    // nicht mitten in einer Aufgabe neu laden
-    if (neuGeladen) return;
-    const laeuft = sitzung && sitzung.pos < sitzung.liste.length;
-    if (!laeuft) { neuGeladen = true; location.reload(); }
-  });
+  navigator.serviceWorker.addEventListener("controllerchange", () => { updateWartet = true; updateEinspielen(); });
 }
 
 designSetzen();

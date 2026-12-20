@@ -119,9 +119,12 @@ export function phiInvers(p) {
   return (lo + hi) / 2;
 }
 
-/** Quantil per Tabelle: kleinstes z (2 Stellen) mit Φ_Tabelle(z) ≥ p */
-export function phiInversTabelle(p) {
-  let z = Math.round(phiInvers(p) * 100) / 100 - 0.02;
-  while (phiTabelle(z) < p) z = Math.round((z + 0.01) * 100) / 100;
-  return z;
+/**
+ * Quantil wie in der Klausur aus der Tabelle: nächstliegender Tabellenwert = exaktes Quantil auf 2 Stellen.
+ * Bei p = 0,95 bzw. 0,05 liegt der Wert genau zwischen zwei Tabellenzeilen → üblich ±1,645.
+ */
+export function quantilKlausur(p) {
+  if (Math.abs(p - 0.95) < 1e-12) return 1.645;
+  if (Math.abs(p - 0.05) < 1e-12) return -1.645;
+  return Math.round(phiInvers(p) * 100) / 100;
 }

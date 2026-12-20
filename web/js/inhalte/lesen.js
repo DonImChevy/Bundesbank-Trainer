@@ -34,7 +34,6 @@ export const LESEN = {
       { tex: "K_n = K_0 \\cdot \\left(1 + \\frac{i}{m}\\right)^{m \\cdot n}", text: "m = Zinsperioden pro Jahr (2, 4, 12), n = Jahre." },
       { tex: "i_{\\text{eff}} = \\left(1 + \\frac{i}{m}\\right)^{m} - 1", text: "Effektiver Jahreszins aus dem Nominalzins." },
       { tex: "i_k = \\sqrt[m]{1 + i_{\\text{eff}}} - 1", text: "Konformer Periodenzins: ergibt aufs Jahr genau $i_{\\text{eff}}$." },
-      { tex: "Z = K \\cdot i \\cdot \\frac{t}{360}", text: "Einfache (lineare) Zinsen für t Tage innerhalb eines Jahres (deutsche Methode 30/360)." },
     ],
     vorgehen: ["m bestimmen: halbjährlich 2, vierteljährlich 4, monatlich 12.", "Periodenzins i/m und Periodenzahl m · n ausrechnen.", "Wie beim Zinseszins aufzinsen – nur mit Perioden statt Jahren.", "Effektivzins: einmal ein Jahr durchrechnen, 1 abziehen."],
     signal: ["„nominal“, „p. a. … monatliche Gutschrift“ → relativer Zins i/m", "„effektiv“ → (1 + i/m)ᵐ − 1", "„konform“, „gleichwertig zum Jahreszins“ → m-te Wurzel"],
@@ -49,9 +48,35 @@ export const LESEN = {
       { tex: "\\text{Kaufpreis} = \\text{Kurswert} + \\text{StZ}\\ (+\\ \\text{Spesen})", text: "„Dirty Price“: das, was tatsächlich gezahlt wird." },
     ],
     vorgehen: ["Letzten Kupontermin vor der Valuta bestimmen.", "Zinstage zählen: Monat für Monat mit echten Monatslängen.", "Periodentage: Kupontermin bis nächster Kupontermin (365 oder 366).", "Einsetzen; beim Kauf Stückzinsen zum Kurswert addieren."],
-    signal: ["„Valuta“ = Tag der Geld- und Wertpapierübertragung (Handelstag + 2 Bankarbeitstage)", "„act/act“ → echte Tage / echte Periodentage", "„30/360“ (Geldmarkt-/Altkonvention) → jeder Monat 30 Tage"],
+    signal: ["„Valuta“ = Tag der Geld- und Wertpapierübertragung (derzeit Handelstag + 2 Bankarbeitstage; die EU stellt am 11.10.2027 auf T + 1 um)", "„act/act“ → echte Tage / echte Periodentage (Anleihen)", "„act/360“ → echte Tage / 360 (Euro-Geldmarkt)", "„30/360“ → deutsche kaufmännische Methode, jeder Monat 30 Tage"],
     fallen: ["Valuta-Tag mitgezählt.", "Immer 365 als Nenner – im Schaltjahr kann die Periode 366 Tage haben.", "Stückzinsen vom Kurswert statt vom Nennwert berechnet."],
     begriffe: [["Stückzinsen", "accrued interest"], ["Kupon", "coupon"], ["Nennwert", "face value / par"], ["Valuta", "value date / settlement date"], ["Kurs ohne Stückzinsen", "clean price"], ["Kaufpreis inkl. Stückzinsen", "dirty price"]],
+  },
+  "fm-linear": {
+    kern: "Für kurze Laufzeiten unter einem Jahr (Tagesgeld, Termingeld, Geldmarktkredite) rechnet man <b>linear</b>: Zinsen = Kapital · Zinssatz · Anteil des Jahres – ohne Zinseszins. Entscheidend ist, wie die Tage gezählt werden. Am Euro-Geldmarkt und im Eurosystem gilt <b>act/360</b> (echte Kalendertage, Jahr = 360 Tage), bei der deutschen kaufmännischen Methode <b>30/360</b> (jeder Monat 30 Tage).",
+    formeln: [
+      { tex: "Z = K \\cdot i \\cdot \\frac{t}{360}", text: "Lineare Zinsen für t Zinstage, Basis 360." },
+      { tex: "t_{\\text{act}} = \\text{tatsächliche Kalendertage}", text: "act/360: vom Anfangstag (zählt mit) bis zum Endtag (zählt nicht)." },
+      { tex: "t_{30/360} = 360\\,(J_2 - J_1) + 30\\,(M_2 - M_1) + (T_2 - T_1)", text: "30/360: Der 31. zählt wie der 30." },
+      { tex: "i = \\frac{Z \\cdot 360}{K \\cdot t}", text: "Zinssatz aus den gezahlten Zinsen zurückrechnen." },
+    ],
+    vorgehen: ["Zinsmethode in der Aufgabe suchen (act/360, 30/360, act/365).", "Zinstage nach dieser Methode zählen.", "Z = K · i · t / Basis.", "Plausibilität: Bei 90 Tagen etwa ein Viertel des Jahreszinses."],
+    signal: ["„Termingeld“, „Tagesgeld“, „Geldmarkt“, „€STR“, „EURIBOR“ → act/360", "„deutsche (kaufmännische) Zinsmethode“ → 30/360", "„act/365“ (z. B. britisches Pfund) → echte Tage / 365"],
+    fallen: ["Durch 365 statt 360 geteilt.", "Bei act/360 die Monate mit 30 Tagen gezählt (oder umgekehrt).", "Anfangs- und Endtag beide mitgezählt.", "Zinseszins gerechnet, obwohl linear verzinst wird."],
+    begriffe: [["Zinstage", "day count"], ["Zinsberechnungsmethode", "day count convention"], ["Termingeld", "time deposit"], ["Geldmarkt", "money market"], ["lineare Verzinsung", "simple interest"]],
+  },
+  "fm-rente": {
+    kern: "Eine <b>Rente</b> ist in der Finanzmathematik jede Folge gleich hoher Zahlungen in gleichen Abständen – Sparplan, Kreditrate, Mietzahlung, Altersrente. Statt jede Zahlung einzeln auf- oder abzuzinsen, nutzt man die Summenformel der geometrischen Reihe. <b>Nachschüssig</b> heißt: Zahlung am Periodenende, <b>vorschüssig</b>: am Periodenanfang (dann einmal mehr mit q multiplizieren).",
+    formeln: [
+      { tex: "R_n = r \\cdot \\frac{q^n - 1}{q - 1}", text: "Rentenendwert (nachschüssig): Wert aller Zahlungen am Ende." },
+      { tex: "R_0 = r \\cdot \\frac{q^n - 1}{q^n \\cdot (q - 1)} = r \\cdot \\text{RBF}", text: "Rentenbarwert (nachschüssig): heutiger Wert aller Zahlungen." },
+      { tex: "R^{\\text{vor}} = R^{\\text{nach}} \\cdot q", text: "Vorschüssig: jede Zahlung eine Periode länger verzinst." },
+      { tex: "r = R_0 \\cdot \\text{ANF} = R_0 \\cdot \\frac{q^n \\cdot (q-1)}{q^n - 1}", text: "Rate aus dem Barwert – genau die Annuität eines Darlehens." },
+    ],
+    vorgehen: ["Zeitpunkt der Zahlungen klären: Ende (nachschüssig) oder Anfang (vorschüssig) der Periode?", "Gefragt: Wert am Ende (Endwert) oder heute (Barwert)?", "Faktor mit q und n berechnen (mindestens 6 Stellen).", "Rate mal Faktor; bei vorschüssig zusätzlich · q."],
+    signal: ["„jeweils am Jahresende“, „nachträglich“ → nachschüssig", "„zu Jahresbeginn“, „im Voraus“ → vorschüssig", "„Wie viel muss heute angelegt werden …“ → Rentenbarwert", "„Über welchen Betrag verfügt … nach n Jahren“ → Rentenendwert"],
+    fallen: ["Raten einfach addiert (Zinsen vergessen).", "Vorschüssig und nachschüssig verwechselt.", "Endwert und Barwert verwechselt.", "Im Nenner i vergessen (q − 1 = i)."],
+    begriffe: [["Rente (Zahlungsreihe)", "annuity"], ["nachschüssig", "ordinary annuity (payments in arrears)"], ["vorschüssig", "annuity due"], ["Rentenendwert", "future value of an annuity"], ["Rentenbarwert", "present value of an annuity"]],
   },
   "fm-kapitalwert": {
     kern: "Lohnt sich eine Investition? Die <b>Kapitalwertmethode</b> zinst alle künftigen Rückflüsse mit dem Kalkulationszins auf heute ab und zieht die Anschaffungsauszahlung ab. Ist der <b>Kapitalwert C₀ ≥ 0</b>, verdient die Investition mindestens den Kalkulationszins – sie ist vorteilhaft. C₀ ist der Vermögenszuwachs in Euro von heute.",
@@ -77,7 +102,8 @@ export const LESEN = {
     begriffe: [["Annuität", "annuity / equivalent annual annuity"], ["Annuitätenfaktor", "capital recovery factor"], ["Rentenbarwertfaktor", "present value annuity factor"]],
   },
   "fm-izf": {
-    kern: "Der <b>interne Zinsfuß</b> r ist die Rendite einer Investition: der Zinssatz, bei dem der Kapitalwert genau 0 ist. Liegt r über dem Kalkulationszins, ist die Investition vorteilhaft. Ab zwei Rückflüssen lässt sich r nicht mehr direkt ausrechnen – in der Klausur schätzt man ihn durch <b>lineare Interpolation</b> zwischen zwei Versuchszinssätzen.",
+    beispiel: [7, 2],
+    kern: "Der <b>interne Zinsfuß</b> r ist die Rendite einer Investition: der Zinssatz, bei dem der Kapitalwert genau 0 ist. Liegt r über dem Kalkulationszins, ist die Investition vorteilhaft. Bei einer einzigen Rückzahlung zieht man einfach die Wurzel, bei zwei Rückflüssen hilft noch die p-q-Formel (quadratische Gleichung in q). Ab drei Rückflüssen geht es nicht mehr direkt – in der Klausur schätzt man r dann durch <b>lineare Interpolation</b> zwischen zwei Versuchszinssätzen.",
     formeln: [
       { tex: "0 = -I_0 + \\sum_{t=1}^{n} \\frac{CF_t}{(1 + r)^t}", text: "Definition: Kapitalwert = 0." },
       { tex: "r \\approx i_1 - C_{0,1} \\cdot \\frac{i_2 - i_1}{C_{0,2} - C_{0,1}}", text: "Interpolation: C₀,₁ > 0 bei i₁, C₀,₂ < 0 bei i₂." },
@@ -89,6 +115,7 @@ export const LESEN = {
     begriffe: [["Interner Zinsfuß", "internal rate of return (IRR)"], ["Versuchszinssatz", "trial rate"], ["lineare Interpolation", "linear interpolation"]],
   },
   "fm-tilgung": {
+    beispiel: [7, 2],
     kern: "Ein Kredit wird über die Laufzeit zurückgezahlt. Jede Jahresrate besteht aus <b>Zinsen</b> (auf die Restschuld zu Jahresbeginn) und <b>Tilgung</b> (verringert die Restschuld). Beim <b>Ratendarlehen</b> ist die Tilgung konstant, die Rate sinkt. Beim <b>Annuitätendarlehen</b> ist die Rate konstant, der Zinsanteil sinkt und der Tilgungsanteil steigt.",
     formeln: [
       { tex: "Z_t = K_{t-1} \\cdot i \\qquad K_t = K_{t-1} - T_t", text: "Gilt für jeden Tilgungsplan: Zinsen auf die Restschuld, Restschuld minus Tilgung." },
@@ -210,17 +237,17 @@ export const LESEN = {
     begriffe: [["Gleichverteilung", "uniform distribution"], ["Dichte", "density function"], ["Verteilungsfunktion", "cumulative distribution function (CDF)"]],
   },
   "st-normal": {
-    kern: "Die <b>Normalverteilung</b> (Glockenkurve) beschreibt viele Größen, die durch die Summe vieler kleiner Einflüsse entstehen. Sie hat zwei Parameter: Mittelwert μ und Standardabweichung σ. Jede Normalverteilung lässt sich durch <b>Standardisieren</b> auf die Standardnormalverteilung (μ = 0, σ = 1) zurückführen – deren Werte Φ(z) stehen in der Tabelle.",
+    kern: "Die <b>Normalverteilung</b> (Glockenkurve) beschreibt viele Größen, die durch die Summe vieler kleiner Einflüsse entstehen. Sie hat zwei Parameter: Mittelwert μ und Standardabweichung σ. Man schreibt X ~ N(μ; σ²) – Achtung: Die zweite Angabe ist die <b>Varianz</b>. Jede Normalverteilung lässt sich durch <b>Standardisieren</b> auf die Standardnormalverteilung (μ = 0, σ = 1) zurückführen – deren Werte Φ(z) stehen in der Tabelle.",
     formeln: [
       { tex: "z = \\frac{x - \\mu}{\\sigma}", text: "Standardisieren." },
       { tex: "P(X \\le x) = \\Phi(z)", text: "Tabellenwert." },
       { tex: "\\Phi(-z) = 1 - \\Phi(z)", text: "Symmetrie – die Tabelle enthält nur z ≥ 0." },
       { tex: "P(a \\le X \\le b) = \\Phi(z_b) - \\Phi(z_a)", text: "Intervall." },
-      { tex: "x = \\mu + z \\cdot \\sigma", text: "Rückwärts: Quantil aus dem z-Wert." },
+      { tex: "x = \\mu + z \\cdot \\sigma", text: "Rückwärts: Quantil aus dem z-Wert. In der Tabelle den nächstliegenden Wert suchen; z(0,95) ≈ 1,645, z(0,975) = 1,96, z(0,99) ≈ 2,33." },
     ],
     vorgehen: ["μ und σ ablesen (Achtung: Varianz σ² gegeben? Dann Wurzel ziehen!).", "Grenze(n) standardisieren, z auf 2 Stellen runden.", "Φ(z) in der Tabelle ablesen; negative z über die Symmetrie.", "„größer als“ → 1 − Φ, Intervall → Differenz."],
     signal: ["„höchstens“, „unter“ → Φ(z)", "„mehr als“, „über“ → 1 − Φ(z)", "„zwischen“ → Φ(z₂) − Φ(z₁)", "„mit 95 % Wahrscheinlichkeit nicht überschritten“ → Quantil, z rückwärts suchen"],
-    fallen: ["Varianz statt Standardabweichung eingesetzt.", "Φ(−z) direkt in der Tabelle gesucht.", "Bei „mehr als“ das 1 − … vergessen."],
+    fallen: ["Varianz statt Standardabweichung eingesetzt (N(100; 400) heißt σ = 20, nicht 400).", "Φ(−z) direkt in der Tabelle gesucht.", "Bei „mehr als“ das 1 − … vergessen."],
     begriffe: [["Normalverteilung", "normal distribution"], ["Standardnormalverteilung", "standard normal distribution"], ["Standardisieren", "standardization (z-score)"], ["Quantil", "quantile"], ["Glockenkurve", "bell curve"]],
   },
 };
