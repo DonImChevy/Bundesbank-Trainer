@@ -122,7 +122,7 @@ export default {
           ["Kreditfähigkeit prüfen", "Kann der Kunde rechtlich wirksam einen Vertrag schließen?"],
           ["Kreditwürdigkeit prüfen", "persönlich (Zuverlässigkeit, SCHUFA) und materiell (Einkommen, Kennzahlen)"],
           ["Sicherheiten bewerten", "Beleihungswert, nicht Marktpreis"],
-          ["Entscheiden und Vertrag schließen", "Konditionen nach Risiko; bei Verbrauchern Schriftform und Widerrufsrecht"],
+          ["Entscheiden und Vertrag schließen", "Konditionen nach Risiko; bei Verbraucherkrediten Textform, mit Immobilie als Sicherheit Schriftform (§ 492 BGB), dazu ein Widerrufsrecht"],
           ["Auszahlen und überwachen", "Kreditakte, Rating jährlich"],
         ] },
         { p: "Ab **750.000 €** Gesamtkredit (oder 10 % des Kernkapitals der Bank) muss sich die Bank die wirtschaftlichen Verhältnisse, vor allem Jahresabschlüsse, offenlegen lassen (§ 18 KWG)." },
@@ -373,6 +373,59 @@ export default {
     ],
   },
 
+  "eu-recht": {
+    sprache: "en",
+    leitfrage: "Can a German law overrule a law made in Brussels?",
+    kern: "No. Where the two conflict, **EU law takes precedence**. But the EU may only act where the member states have **given it the power** to do so. Monetary policy for the euro area is one of those areas.",
+    quelle: "katalog",
+    abschnitte: [
+      { h: "Primary and secondary law", b: [
+        { p: "**Primary law** is the foundation: the Treaty on European Union (**TEU**), the Treaty on the Functioning of the European Union (**TFEU**) and the Charter of Fundamental Rights. **Secondary law** is what the EU institutions make on that basis (Art. 288 TFEU):" },
+        { tab: { kopf: ["Act", "Binding?", "Effect"], zeilen: [
+          ["Regulation (Verordnung)", "yes, in full", "applies **directly** in every member state"],
+          ["Directive (Richtlinie)", "yes, as to the **result**", "each state must turn it into national law"],
+          ["Decision (Beschluss)", "yes, in full", "if addressed to someone, binding only on them"],
+          ["Recommendation, opinion", "no", "political weight only"],
+        ] } },
+        { frage: "The Capital Requirements Regulation (CRR) contains the capital ratios. Does Germany have to pass a law first?", antwort: "No. A **regulation** applies directly. The matching **directive** (CRD) had to be turned into national law, mainly in the KWG." },
+      ] },
+      { h: "Limits on EU power", b: [
+        { tab: { kopf: ["Principle (Art. 5 TEU)", "Question"], zeilen: [
+          ["Conferral", "Have the member states given the EU this power?"],
+          ["Subsidiarity", "Can the goal be reached better at EU level than by the states?"],
+          ["Proportionality", "Does the measure go no further than necessary?"],
+        ] } },
+        { p: "Subsidiarity does not apply where the EU has **exclusive competence**. Monetary policy for the euro countries is such a case (Art. 3(1)(c) TFEU)." },
+      ] },
+      { h: "Who does what", b: [
+        { tab: { kopf: ["Institution (Art. 13 TEU)", "Role"], zeilen: [
+          ["European Parliament", "elected by the citizens; makes laws together with the Council"],
+          ["European Council", "heads of state or government; sets the direction, makes no laws"],
+          ["Council of the EU", "ministers of the member states; makes laws"],
+          ["European Commission", "proposes laws and checks that they are followed"],
+          ["Court of Justice (CJEU)", "interprets EU law"],
+          ["European Central Bank", "monetary policy for the euro area"],
+          ["Court of Auditors", "checks how the money is spent"],
+        ] } },
+        { p: "In the **ordinary legislative procedure** the Commission proposes, and Parliament and Council must **both** agree (Art. 289, 294 TFEU)." },
+      ] },
+      { h: "Two principles from the Court", b: [
+        { p: "**Direct effect:** citizens can rely on a rule of EU law before national courts if it is clear and unconditional (Van Gend & Loos, 1963). **Primacy:** if national law conflicts with EU law, the national rule is not applied (Costa v ENEL, 1964). It remains in force, but it has to stand back in that case." },
+      ] },
+      { h: "Legal acts of the ECB", b: [
+        { p: "The ECB can adopt **regulations** and **decisions** itself (Art. 132 TFEU), for example on minimum reserves. It steers the national central banks with **guidelines** and **instructions**, which are binding inside the Eurosystem." },
+      ] },
+    ],
+    fallen: ["European Council (heads of state or government) and Council of the EU (ministers) mixed up. The Council of Europe is not an EU body at all.", "Said that a directive applies directly like a regulation. Exception: once the deadline has passed, citizens may rely on a clear directive **against the state**.", "Said that EU law makes conflicting national law void. It is only not applied."],
+    abfrage: [
+      ["What is the difference between a regulation and a directive?", "A regulation applies directly in all member states. A directive is binding as to the result and must be turned into national law."],
+      ["Name the primary law of the EU.", "TEU, TFEU and the Charter of Fundamental Rights."],
+      ["What does the principle of conferral say?", "The EU may act only where the member states have given it the power in the treaties (Art. 5 TEU)."],
+      ["Who proposes EU laws and who adopts them?", "The Commission proposes; Parliament and Council adopt them together."],
+      ["What happens to a national law that conflicts with EU law?", "It is not applied in that case, but it stays in force (primacy)."],
+      ["Which kind of competence does the EU have for monetary policy in the euro area?", "Exclusive competence (Art. 3 TFEU)."],
+    ],
+  },
   eurosystem: {
     sprache: "en",
     leitfrage: "Who decides on interest rates in the euro area: the ECB, the Bundesbank or the EU?",
@@ -438,7 +491,7 @@ export default {
           ["Deposit facility (Einlagefazilität)", "banks park money **overnight**", "lower bound, **today the key steering rate**"],
         ] } },
         { stand: "from 23 December 2026", text: "Deposit facility 2.75 %, main refinancing 2.90 %, marginal lending 3.15 %." },
-        { p: "The overnight market rate stays inside this **corridor**: no bank borrows at more than the lending facility, and none lends for less than it gets at the deposit facility." },
+        { p: "The two facilities form a **corridor** around the overnight market rate (€STR). No bank borrows at more than the lending rate, and no bank lends for less than the deposit rate. At the moment the €STR is even slightly **below** the deposit rate, because money market funds and other non-banks have no access to the facility and accept a little less." },
         { frage: "Banks hold large excess reserves. Close to which key rate is the overnight market rate?", antwort: "Close to the **deposit facility rate**. With plenty of reserves, hardly anyone needs to borrow. That is why this rate steers the market." },
       ] },
       { h: "Instruments", b: [
@@ -453,13 +506,8 @@ export default {
       ] },
       { h: "Transmission", b: [
         { grafik: "transmission" },
-        { schema: [
-          ["Key rates rise", "parking money at the central bank pays more, borrowing there costs more"],
-          ["Market and bank rates rise", "loans cost more, saving pays more"],
-          ["Demand falls", "less investment and consumption; the euro tends to appreciate, which dampens exports and import prices"],
-          ["Price pressure falls", "firms can raise prices less"],
-        ] },
-        { p: "**Channels:** interest rate, credit (banks lend less), exchange rate, asset prices, expectations." },
+        { p: "The chain runs through several **channels** at once:" },
+        { liste: ["**Interest rate:** loans cost more, saving pays more.", "**Credit:** banks become more careful and lend less.", "**Exchange rate:** the euro tends to appreciate, which dampens exports and makes imports cheaper.", "**Asset prices:** shares and houses tend to lose value, people feel poorer and spend less.", "**Expectations:** if people trust the 2 % target, wages and prices follow it."] },
       ] },
       { h: "Limits", b: [
         { liste: ["**Effective lower bound:** rates cannot go far below zero, because people would hold cash.", "**Supply shocks:** if energy becomes expensive, higher rates fight inflation but also slow the economy.", "**One rate for 21 countries:** it may be too high for one and too low for another."] },
@@ -527,22 +575,64 @@ export default {
     ],
   },
 
+  bargeld: {
+    sprache: "en",
+    leitfrage: "How does a cash machine know that it needs more notes before Christmas?",
+    kern: "It does not. Somebody **forecasts** the demand. Cash logistics means having the right notes in the right place at the right time, while tying up as little money and risk as possible.",
+    quelle: "katalog",
+    abschnitte: [
+      { h: "The basic idea of logistics", b: [
+        { p: "Logistics plans and controls the flow of goods **and** information. Its goal is often put as the **six Rs**: the right goods, in the right quantity, in the right quality, at the right place, at the right time, at the right cost." },
+        { tab: { kopf: ["Concept", "With cash"], zeilen: [
+          ["Push", "notes are delivered according to a forecast"],
+          ["Pull", "notes are delivered when a branch orders them"],
+          ["Safety stock", "extra notes for unexpected demand"],
+          ["Bundling", "one tour serves many branches"],
+        ] } },
+        { p: "There is a **trade-off**. A large stock avoids empty machines, but it earns no interest and has to be insured and guarded. Small stocks mean more trips." },
+      ] },
+      { h: "The cash cycle", b: [
+        { schema: [
+          ["Issue", "Bundesbank branches pay out notes to commercial banks"],
+          ["Circulation", "cash machines and counters → customers → shops"],
+          ["Return", "shops → cash-in-transit companies → banks → Bundesbank"],
+          ["Processing", "machines count every note and check authenticity and fitness; worn notes are destroyed"],
+          ["Re-issue", "good notes go back into circulation"],
+        ] },
+        { p: "Banks may also pay out notes again themselves (**recycling**). They must first check them for authenticity and fitness, normally with machines that have been tested for this." },
+        { frage: "What must a bank do with a note it believes to be counterfeit?", antwort: "**Withhold it** and pass it on to the authorities (§ 36 BBankG). The customer gets no compensation." },
+      ] },
+      { h: "Legal basis", b: [
+        { p: "Only the ECB may **authorise** the issue of euro banknotes (Art. 128 TFEU); the ECB and the national central banks issue them. Euro banknotes are the only unrestricted **legal tender** (gesetzliches Zahlungsmittel, § 14 BBankG). Coins are limited: nobody has to accept more than 50 in one payment." },
+        { p: "In Germany the **Bundesbank** issues the notes. **Coins** are issued by the Federal Government; the Bundesbank only puts them into circulation. The ECB approves the volume of coins." },
+      ] },
+      { h: "Planning and supply", b: [
+        { p: "Demand for cash has a **pattern**: it rises before weekends, public holidays and Christmas. Forecasts use this pattern. On top, central banks hold reserves for crises, when many people want cash at the same time." },
+        { stand: "Bundesbank study, 2025", text: "Cash was used in 45 % of all payments in Germany, cashless instruments in 55 %. In 2023 cash still had 51 %." },
+      ] },
+    ],
+    fallen: ["Said that the Bundesbank issues euro coins in its own right. That is the Federal Government.", "Push and pull mixed up. Pull starts with an order.", "Said that a bank may simply hand a counterfeit note back."],
+    abfrage: [
+      ["Name the six Rs of logistics.", "Right goods, quantity, quality, place, time and cost."],
+      ["Describe the cash cycle in five steps.", "Issue, circulation, return, processing, re-issue."],
+      ["Who authorises the issue of euro banknotes?", "The ECB alone (Art. 128 TFEU)."],
+      ["Who issues euro coins in Germany?", "The Federal Government. The ECB approves the volume."],
+      ["Why not simply keep a very large stock of cash?", "It earns no interest and costs money for guarding, insurance and storage."],
+    ],
+  },
   zahlungsverkehr: {
     sprache: "en",
     leitfrage: "What really happens between your click on 'Pay' and the money arriving?",
     kern: "Banks do not send money, they send **messages**. They debit one account, credit another, and settle the difference between themselves in **central bank money**.",
     quelle: "katalog",
     abschnitte: [
-      { h: "The cash cycle", b: [
-        { schema: [
-          ["Issue", "Bundesbank branches pay out notes to commercial banks"],
-          ["Circulation", "cash machines and counters → customers → shops"],
-          ["Return", "shops → cash-in-transit companies → banks → Bundesbank"],
-          ["Processing", "every note is checked for authenticity and fitness; worn notes are destroyed"],
-          ["Re-issue", "good notes go back into circulation"],
-        ] },
-        { p: "Only the ECB may **authorise** the issue of euro banknotes (Art. 128 TFEU). Notes are the only unrestricted **legal tender** (gesetzliches Zahlungsmittel); nobody has to accept more than 50 coins in one payment." },
-        { stand: "Bundesbank study 2025", text: "Cash was used in 45 % of all payments in Germany, cashless instruments in 55 %. In 2023 cash still had 51 %." },
+      { h: "Cash, semi-cash, cashless", b: [
+        { tab: { kopf: ["Type", "Who uses an account?", "Example"], zeilen: [
+          ["Cash (bar)", "neither side", "paying with notes in a shop"],
+          ["Semi-cash (halbbar)", "one side", "paying cash into somebody else's account"],
+          ["Cashless (unbar)", "both sides", "credit transfer, card, direct debit"],
+        ] } },
+        { p: "With cash, the money moves the moment you hand it over. Without cash, only claims on banks change. How notes and coins reach the shops is explained in the chapter on cash logistics." },
       ] },
       { h: "Cashless instruments", b: [
         { tab: { kopf: ["Instrument", "Who starts it?", "Key point"], zeilen: [
@@ -579,7 +669,7 @@ export default {
       ] },
       { h: "The digital euro", b: [
         { p: "A digital euro would be **central bank money for everyone** in electronic form, alongside cash. Today only banks have digital central bank money. A **holding limit** is meant to prevent people from moving their deposits out of banks." },
-        { stand: "December 2026", text: "The Council and the European Parliament have reached a political agreement; formal adoption is still pending. A first issuance is possible from 2029." },
+        { stand: "December 2026", text: "The Council and the European Parliament have reached a political agreement; formal adoption is still pending. The ECB aims for a first issuance in 2029." },
       ] },
     ],
     fallen: ["Clearing and settlement mixed up.", "Said that a transfer can be refunded for 8 weeks. That applies to the core direct debit.", "Called the digital euro a cryptocurrency. It would be a claim on the central bank."],

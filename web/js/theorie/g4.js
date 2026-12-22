@@ -124,13 +124,11 @@ export default {
       ] },
       { h: "Das Gesetzgebungsverfahren", b: [
         { grafik: "gesetz" },
-        { schema: [
-          ["Initiative", "Bundesregierung, Bundesrat oder aus der Mitte des Bundestages (Art. 76 Abs. 1 GG)"],
-          ["Beratung und Beschluss", "drei Lesungen, einfache Mehrheit (Art. 77 Abs. 1, Art. 42 Abs. 2 GG)"],
-          ["Bundesrat", "**Zustimmungsgesetz:** muss zustimmen. **Einspruchsgesetz:** kann nach dem Vermittlungsverfahren Einspruch einlegen, den der Bundestag überstimmen kann (Art. 77 GG)"],
-          ["Gegenzeichnung und Ausfertigung", "Regierung zeichnet gegen, Bundespräsident unterschreibt (Art. 82 Abs. 1 GG)"],
-          ["Verkündung", "im Bundesgesetzblatt"],
-        ] },
+        { p: "**Einbringen** dürfen Bundesregierung, Bundesrat und die Mitte des Bundestages (Art. 76 Abs. 1 GG). Der Bundestag **beschließt** nach drei Lesungen mit einfacher Mehrheit (Art. 77 Abs. 1, Art. 42 Abs. 2 GG). Am Ende wird **gegengezeichnet, ausgefertigt und verkündet** (Art. 82 Abs. 1 GG)." },
+        { tab: { paar: 1, kopf: ["Zustimmungsgesetz", "Einspruchsgesetz"], zeilen: [
+          ["Bundesrat **muss** zustimmen", "Bundesrat **kann** Einspruch einlegen"],
+          ["ohne Zustimmung gescheitert", "Bundestag kann den Einspruch überstimmen"],
+        ] } },
         { p: "Ob ein Gesetz zustimmungsbedürftig ist, steht im Grundgesetz. Steht dort nichts, ist es ein Einspruchsgesetz." },
         { frage: "Der Bundesrat lehnt ein Einspruchsgesetz mit der Mehrheit seiner Stimmen ab. Ist das Gesetz gescheitert?", antwort: "Nein. Der Bundestag kann den Einspruch mit der **Mehrheit seiner Mitglieder** zurückweisen (Art. 77 Abs. 4 GG)." },
       ] },
@@ -157,53 +155,10 @@ export default {
     ],
   },
 
-  verwaltung: {
-    leitfrage: "Was ist der Unterschied zwischen einem Brief der Behörde und einem Bescheid?",
-    kern: "Ein Bescheid ist ein **Verwaltungsakt**: Er regelt deinen Einzelfall verbindlich. Greifst du ihn nicht rechtzeitig an, gilt er auch dann, wenn er rechtswidrig ist.",
-    quelle: "katalog",
-    abschnitte: [
-      { h: "Merkmale des Verwaltungsakts (§ 35 Satz 1 VwVfG)", b: [
-        { schema: [
-          ["Behörde", "Stelle, die Aufgaben der öffentlichen Verwaltung wahrnimmt"],
-          ["Hoheitliche Maßnahme", "auf dem Gebiet des **öffentlichen Rechts**, also kein Kaufvertrag"],
-          ["Regelung", "ordnet eine Rechtsfolge an, informiert nicht nur"],
-          ["Einzelfall", "konkret und individuell, nicht für jedermann wie ein Gesetz"],
-          ["Außenwirkung", "gegenüber Bürger oder Unternehmen, nicht nur intern"],
-        ] },
-        { frage: "Die BaFin schickt allen Banken ein Merkblatt mit Hinweisen. Verwaltungsakt?", antwort: "Nein. Es fehlt die **Regelung**: Das Merkblatt informiert, ordnet aber keine Rechtsfolge an." },
-      ] },
-      { h: "Rechtmäßig handeln", b: [
-        { tab: { paar: 1, kopf: ["Formell", "Materiell"], zeilen: [
-          ["Zuständigkeit", "Ermächtigungsgrundlage vorhanden (Vorbehalt des Gesetzes)"],
-          ["Verfahren, vor allem **Anhörung** (§ 28 VwVfG)", "Tatbestand erfüllt"],
-          ["Form und **Begründung** (§ 39 VwVfG)", "Rechtsfolge richtig, Ermessen fehlerfrei, verhältnismäßig"],
-        ] } },
-      ] },
-      { h: "Gebunden oder Ermessen?", b: [
-        { p: "Das Wort im Gesetz entscheidet: **„ist“, „hat zu“** bedeutet gebundene Entscheidung. **„Kann“, „darf“** gibt Ermessen. **„Soll“** heißt: im Regelfall muss die Behörde, in untypischen Fällen darf sie abweichen." },
-        { tab: { kopf: ["Ermessensfehler (§ 40 VwVfG)", "Bedeutung"], zeilen: [
-          ["Nichtgebrauch", "Behörde merkt nicht, dass sie Ermessen hat"],
-          ["Überschreitung", "Rechtsfolge ist im Gesetz nicht vorgesehen"],
-          ["Fehlgebrauch", "sachfremde Gründe"],
-        ] } },
-      ] },
-      { h: "Wirksamkeit und Rechtsschutz", b: [
-        { p: "Ein Verwaltungsakt wird mit der **Bekanntgabe** wirksam (§ 43 VwVfG), auch wenn er rechtswidrig ist. Nur bei besonders schweren und offensichtlichen Fehlern ist er **nichtig** (§ 44 VwVfG). Widerspruch und Klage sind grundsätzlich innerhalb **eines Monats** einzulegen (§§ 70, 74 VwGO)." },
-      ] },
-    ],
-    fallen: ["Rechtswidrig mit nichtig gleichgesetzt.", "Allgemeinverfügung (§ 35 Satz 2 VwVfG) mit Rechtsnorm verwechselt.", "Ermessen als freie Willkür verstanden."],
-    abfrage: [
-      ["Nenne die fünf Merkmale des Verwaltungsakts.", "Behörde, hoheitliche Maßnahme im öffentlichen Recht, Regelung, Einzelfall, Außenwirkung."],
-      ["Welche Ermessensfehler gibt es?", "Ermessensnichtgebrauch, -überschreitung, -fehlgebrauch."],
-      ["Gilt ein rechtswidriger Verwaltungsakt?", "Ja, er ist wirksam, bis er aufgehoben wird. Nur ein nichtiger ist unwirksam."],
-      ["Wann muss die Behörde anhören?", "Vor einem Verwaltungsakt, der in Rechte eines Beteiligten eingreift (§ 28 Abs. 1 VwVfG)."],
-    ],
-  },
-
   gutachten: {
     leitfrage: "Warum darfst du in der Klausur nicht einfach schreiben: „K muss zahlen, weil er gekauft hat“?",
     kern: "Weil der Weg zählt, nicht nur das Ergebnis. Im **Gutachtenstil** stellst du eine Frage, nennst die Voraussetzungen, prüfst sie am Fall und antwortest **erst am Ende**.",
-    quelle: "standard",
+    quelle: "katalog",
     abschnitte: [
       { h: "Die Ausgangsfrage", b: [
         { merke: "**Wer** will **was** von **wem** **woraus**?" },
@@ -316,11 +271,12 @@ export default {
         { schema: [
           ["Mangel", "Die Sache weicht von den subjektiven, objektiven oder Montageanforderungen ab (§ 434 BGB)."],
           ["bei Gefahrübergang", "in der Regel bei Übergabe (§ 446 BGB)"],
+          ["Einstieg: § 437 BGB", "zählt die Rechte des Käufers auf und verweist auf die übrigen Normen"],
           ["Vorrang: Nacherfüllung", "Käufer wählt Reparatur oder neue Sache (§ 439 BGB)"],
-          ["Dann: Rücktritt oder Minderung", "grundsätzlich nach erfolgloser **angemessener Frist** (§§ 323, 441 BGB)"],
-          ["Daneben: Schadensersatz", "nur bei Vertretenmüssen (§§ 280, 281 BGB)"],
+          ["Dann: Rücktritt oder Minderung", "grundsätzlich nach erfolgloser **angemessener Frist** (§ 437 Nr. 2, §§ 323, 441 BGB)"],
+          ["Daneben: Schadensersatz", "nur bei Vertretenmüssen (§ 437 Nr. 3, §§ 280, 281 BGB)"],
         ] },
-        { p: "Mängelansprüche verjähren bei beweglichen Sachen in **zwei Jahren** ab Ablieferung (§ 438 BGB). Kauft ein Verbraucher von einem Unternehmer, wird **ein Jahr** lang vermutet, dass der Mangel schon bei Übergabe da war (§ 477 BGB)." },
+        { p: "Mängelansprüche verjähren bei beweglichen Sachen in **zwei Jahren** ab Ablieferung (§ 438 BGB). Kauft ein Verbraucher von einem Unternehmer, wird **ein Jahr** lang vermutet, dass der Mangel schon bei Übergabe da war (§ 477 BGB). Lässt er die Sache reparieren, verlängert sich die Verjährung einmalig um zwölf Monate (§ 475e Abs. 5 BGB)." },
       ] },
       { h: "Pflichtverletzung: die zentrale Norm", b: [
         { schema: [
@@ -348,7 +304,7 @@ export default {
         { p: "**Geschäftsführung ohne Auftrag** (§§ 677, 683, 670 BGB): Wer ein fremdes Geschäft im Interesse und nach dem mutmaßlichen Willen des anderen führt, bekommt seine Aufwendungen ersetzt." },
       ] },
       { h: "Verjährung", b: [
-        { p: "Regelmäßig **drei Jahre** (§ 195 BGB). Die Frist beginnt mit dem **Schluss des Jahres**, in dem der Anspruch entstanden ist und der Gläubiger davon Kenntnis hatte oder haben musste (§ 199 Abs. 1 BGB)." },
+        { p: "Regelmäßig **drei Jahre** (§ 195 BGB). Die Frist beginnt mit dem **Schluss des Jahres**, in dem der Anspruch entstanden ist und der Gläubiger davon Kenntnis hatte. Es genügt, dass er sie nur aus **grober Fahrlässigkeit** nicht hatte (§ 199 Abs. 1 BGB)." },
         { beispiel: { titel: "Verjährung berechnen", sv: "Eine Forderung wird am 12. Mai 2027 fällig. Der Gläubiger kennt den Schuldner.", schritte: [
           ["Beginn: mit Ablauf des 31.12.2027."],
           ["Drei Jahre später endet die Frist mit Ablauf des 31.12.2030."],
@@ -421,7 +377,7 @@ export default {
   },
 
   hgb: {
-    leitfrage: "Ab wann ist ein Kiosk ein Kaufmann, und warum ist das gefährlich?",
+    leitfrage: "Ab wann ist die Betreiberin eines Kiosks Kaufmann, und warum ist das gefährlich?",
     kern: "Wer Kaufmann ist, für den gilt das strengere **HGB**: Bücher führen, Mängel sofort rügen, mündliche Bürgschaften halten. Das Gesetz traut ihm zu, dass er sich selbst schützen kann.",
     quelle: "katalog",
     abschnitte: [

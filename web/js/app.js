@@ -3,7 +3,7 @@
 import { MODULE, MODUL, THEMA, TYPEN, TYP_IDS, ALLE_THEMEN } from "./module.js";
 import { LESEN, LEITFRAGEN } from "./inhalte/lesen.js";
 import { KAPITEL } from "./theorie/index.js";
-import { erzeuge } from "./aufgabe.js";
+import { erzeuge, GEN_VERSION } from "./aufgabe.js";
 import { bewerte, anzeige } from "./pruefen.js";
 import { neuerSeed, rng } from "./zufall.js";
 import { esc, zahl } from "./format.js";
@@ -50,14 +50,15 @@ function startSeite() {
   const text = heute
     ? `<b>${heute} von ${ziel} erledigt,</b> ${falsch ? `davon ${falsch} noch nicht gewusst.` : "alle richtig."} ${serie > 1 ? `Du lernst den ${serie}. Tag in Folge.` : ""}`
     : neu ? "Lies ein Kapitel und beantworte die Fragen am Ende, oder rechne gleich los. Beides zählt." : serie ? `${mz(serie, "Tag", "Tage")} in Folge gelernt. Heute zählt jede Aufgabe und jede Theoriefrage.` : "Eine kurze Runde reicht, um wieder reinzukommen.";
-  const wdh = o.faellig.length ? `<a class="knopf haupt" href="#/k/faellig">${mz(o.faellig.length, "Frage", "Fragen")} auffrischen</a>` : "";
+  const lauf = sitzung && sitzung.pos < sitzung.liste.length ? `<button class="knopf haupt" data-a="fortsetzen">Runde fortsetzen, Aufgabe ${sitzung.pos + 1} von ${sitzung.liste.length}</button>` : "";
+  const wdh = o.faellig.length ? `<a class="knopf${lauf ? "" : " haupt"}" href="#/k/faellig">${mz(o.faellig.length, "Frage", "Fragen")} auffrischen</a>` : "";
   return kopf({ aktiv: "start", rechts: tage > 0 ? `<span class="kopf-stand">${mz(tage, "Tag", "Tage")} bis Studienstart</span>` : "" }) + `<main>
   <div class="start-kopf">
     <section class="heute">
       <h1>${titel}</h1>
       ${zaehl(h.f.slice(-Math.max(ziel, 30)).padEnd(ziel, "."), `Heute ${heute} von ${ziel} erledigt`, Math.min(ziel, 15))}
       <p>${text}</p>
-      <div class="knopfreihe">${wdh}<button class="knopf${wdh ? "" : " haupt"}" data-a="mix">Gemischt rechnen</button>${o.fehler ? `<button class="knopf" data-a="fehlerUeben">${mz(o.fehler, "Fehler", "Fehler")} wiederholen</button>` : ""}</div>
+      <div class="knopfreihe">${lauf}${wdh}<button class="knopf${wdh || lauf ? "" : " haupt"}" data-a="mix">Gemischt rechnen</button>${o.fehler ? `<button class="knopf" data-a="fehlerUeben">${mz(o.fehler, "Fehler", "Fehler")} wiederholen</button>` : ""}</div>
     </section>
     ${weiterFeld()}
   </div>
@@ -76,7 +77,7 @@ function weiterFeld() {
   const t = THEMA[n.id], m = MODUL[t.modul], k = KAPITEL[n.id];
   const ab = n.a > 0 && k?.abschnitte[n.a];
   return `<section class="weiter ${m.farbe}"><div><h2>${esc(t.titel)}</h2><p>${ab ? `Weiter bei „${inline(ab.h)}“.` : inline(k ? k.leitfrage : LEITFRAGEN[n.id])}</p></div>
-    ${figur(m.farbe, modulStand(m.id, { jetzt: n.id }).stand)}<a class="knopf haupt" href="#/l/${n.id}${ab ? `/a${n.a}` : ""}">${ab ? "Weiterlesen" : `Lesen, ${minuten(n.id)} Minuten`}</a></section>`;
+    ${figur(m.farbe, modulStand(m.id, { jetzt: n.id }).stand)}<a class="knopf haupt" href="#/l/${n.id}${ab ? `/a${n.a}` : ""}">${ab ? "Weiterlesen" : `Lesen, ${minuten(n.id)}&nbsp;Minuten`}</a></section>`;
 }
 
 // ---------------------------------------------------------------- Modulseite
@@ -86,7 +87,7 @@ function modulSeite(id) {
   const s = modulStand(id), theorie = themenVon(id).filter((t) => !t.typ);
   return kopf({ zurueck: ["#/", "Alle Module"] }) + `<main>
   <div class="bogen modul-kopf"><div class="bogen-innen">
-    <div><h1>${m.kurz}</h1><p class="unter">${m.name}. Klausur ${m.id}: ${m.klausur} Minuten, ${m.lp} Leistungspunkte.</p></div>
+    <div><h1>${m.kurz}</h1><p class="unter">${m.name}. Klausur ${m.id}: ${m.klausur}&nbsp;Minuten, ${m.lp}&nbsp;Leistungs&shy;punkte.</p></div>
     <p class="stand"><b>${s.fertig} von ${s.gesamt} Themen fertig</b><a href="#/k/${id}">${Math.min(RUNDE, theorie.length * 5)} Fragen gemischt</a></p>
     ${figur(m.farbe, s.stand, `${s.fertig} von ${s.gesamt} Themen fertig`)}
   </div></div>
@@ -118,7 +119,7 @@ function leseSeite(id) {
   <div class="bogen kapitel-kopf"><div class="bogen-innen">
     <h1${en ? ' lang="en"' : ""}>${esc(t.titel)}</h1>
     <p class="leitfrage"${en ? ' lang="en"' : ""}>${inline(k ? k.leitfrage : LEITFRAGEN[id])}</p>
-    <p class="stand">Thema ${i + 1} von ${l.length}<br>etwa ${minuten(id)} Minuten</p>
+    <p class="stand"${en ? ' lang="en"' : ""}>${en ? `Topic ${i + 1} of ${l.length}<br>about ${minuten(id)}&nbsp;minutes` : `Thema ${i + 1} von ${l.length}<br>etwa ${minuten(id)}&nbsp;Minuten`}</p>
     ${figur(m.farbe, modulStand(m.id, { jetzt: id }).stand)}
   </div></div>
   <div class="buch">
@@ -131,7 +132,7 @@ function leseSeite(id) {
   </div>
   ${k ? `<section class="abfrage" id="abfrage"${en ? ' lang="en"' : ""}><div class="abfrage-innen" data-runde>${rundeHtml()}</div></section>`
     : `<section class="abfrage"><div class="abfrage-innen"><h2>Jetzt selbst rechnen</h2><p class="abfrage-text">Zehn Aufgaben mit immer neuen Zahlen. Ab sieben richtigen ist das Thema fertig.</p><a class="knopf haupt" href="#/u/${t.typ}">Zehn Aufgaben starten</a><div class="fertig-bild">${figur(m.farbe, modulStand(m.id, { jetzt: id }).stand)}</div></div></section>`}
-  <nav class="kapitel-weiter" aria-label="Weitere Kapitel">${l[i + 1] ? `<a href="#/l/${l[i + 1].id}">Nächstes Kapitel: ${esc(l[i + 1].titel)}</a>` : `<a href="#/m/${m.id}">Letztes Kapitel. Zurück zur Übersicht</a>`}${i ? `<a href="#/l/${l[i - 1].id}">Voriges Kapitel: ${esc(l[i - 1].titel)}</a>` : ""}</nav>
+  <nav class="kapitel-weiter" aria-label="${en ? "More chapters" : "Weitere Kapitel"}"${en ? ' lang="en"' : ""}>${l[i + 1] ? `<a href="#/l/${l[i + 1].id}">${en ? "Next chapter" : "Nächstes Kapitel"}: ${esc(l[i + 1].titel)}</a>` : `<a href="#/m/${m.id}">${en ? "Last chapter. Back to the overview" : "Letztes Kapitel. Zurück zur Übersicht"}</a>`}${i ? `<a href="#/l/${l[i - 1].id}">${en ? "Previous chapter" : "Voriges Kapitel"}: ${esc(l[i - 1].titel)}</a>` : ""}</nav>
 </main>`;
 }
 /** [Überschrift, HTML] je Abschnitt */
@@ -269,6 +270,27 @@ function ladeAufgabe() {
   sitzung.x = { ...e, a: erzeuge(e.typ, e.seed, e.stufe), eingaben: {}, ergebnis: null, start: Date.now() };
 }
 
+/** Laufende Runde merken, damit Neuladen oder ein geschlossener Tab nichts kostet */
+const RUNDE_KEY = "bbt.runde";
+function sitzungSichern() {
+  try {
+    if (!sitzung || sitzung.pos >= sitzung.liste.length) return localStorage.removeItem(RUNDE_KEY);
+    const { x, ...s } = sitzung;
+    localStorage.setItem(RUNDE_KEY, JSON.stringify({ ...s, gv: GEN_VERSION, t: Date.now(), eingaben: x.eingaben, geprueft: x.ergebnis ? { aufgegeben: !!x.ergebnis.aufgegeben } : null }));
+  } catch {}
+}
+function sitzungLaden() {
+  try {
+    const { gv, t, eingaben, geprueft, ...s } = JSON.parse(localStorage.getItem(RUNDE_KEY)) || {};
+    if (gv !== GEN_VERSION || Date.now() - t > 2 * 86400000 || !(s.pos < s.liste?.length)) return;
+    sitzung = s;
+    ladeAufgabe();
+    sitzung.x.eingaben = eingaben || {};
+    if (geprueft) sitzung.x.ergebnis = { ...bewerte(sitzung.x.a, geprueft.aufgegeben ? {} : sitzung.x.eingaben), aufgegeben: geprueft.aufgegeben };
+  } catch { sitzung = null; }
+}
+const uebungsZiel = () => `#/u/${sitzung.art === "typ" ? sitzung.typ : sitzung.art}`;
+
 /** Überschrift nach dem Prüfen: sagt, was stimmt, statt nur „falsch“ */
 function urteil(e, a) {
   if (e.aufgegeben) return ["So geht der Weg", "Die Aufgabe steht jetzt in deiner Fehlerliste, mit denselben Zahlen."];
@@ -325,8 +347,8 @@ function auswertungSeite() {
 
 // ---------------------------------------------------------------- Wiederholen
 function wiederholenSeite() {
-  const f = [...SP.stat.fehler].reverse(), o = offen(), karten = Object.values(SP.stat.karten).length;
-  const naechste = Object.values(SP.stat.karten).map((k) => k.faellig).sort()[0];
+  const f = [...SP.stat.fehler].reverse(), o = offen(), kartei = Object.entries(SP.stat.karten).filter(([id]) => FRAGE[id]).map(([, k]) => k.faellig).sort(), karten = kartei.length;
+  const naechste = kartei[0];
   return kopf({ aktiv: "wieder" }) + `<main class="einfach">
   <h1>Wiederholen</h1>
   <section class="teil"><h2>Theorie&shy;fragen</h2><div>${o.faellig.length ? `<p>${mz(o.faellig.length, "Frage ist", "Fragen sind")} heute fällig. Was du weißt, kommt in immer größeren Abständen wieder.</p><a class="knopf haupt" href="#/k/faellig">${Math.min(20, o.faellig.length)} Fragen beantworten</a>`
@@ -389,6 +411,7 @@ function render() {
   versionZeigen();
   formelnEinpassen();
   leseStand();
+  sitzungSichern();
 }
 /** Zu breite Formeln etwas verkleinern oder am Rechenzeichen umbrechen, damit sie am Handy ohne Wischen lesbar sind */
 function formelnEinpassen(wo = app) {
@@ -434,7 +457,7 @@ addEventListener("scroll", () => { cancelAnimationFrame(leseBild); leseBild = re
 /** Navigation in eine Übung: Sitzung anlegen, dann Seite wechseln */
 function zurUebung(art, typ) {
   neueSitzung(art, typ);
-  const ziel = `#/u/${art === "typ" ? typ : art}`;
+  const ziel = uebungsZiel();
   if (location.hash === ziel) { render(); nachOben(); } else location.hash = ziel;
 }
 
@@ -453,6 +476,7 @@ function stufeWechseln(el, d) {
 }
 
 const AKTIONEN = {
+  fortsetzen: () => { location.hash = uebungsZiel(); },
   mix: () => zurUebung("mix"),
   fehlerUeben: () => zurUebung("fehler"),
   einzelFehler: (v) => {
@@ -497,7 +521,7 @@ const AKTIONEN = {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   },
-  reset: () => { if (confirm("Wirklich den gesamten Lernstand auf diesem Gerät löschen?")) { SP.zuruecksetzen(); designSetzen(); render(); } },
+  reset: () => { if (confirm("Wirklich den gesamten Lernstand auf diesem Gerät löschen?")) { SP.zuruecksetzen(); sitzung = null; designSetzen(); render(); } },
   update: async () => {
     const reg = await navigator.serviceWorker?.getRegistration();
     await reg?.update();
@@ -518,12 +542,18 @@ function pruefen(aufgegeben = false) {
     meldung(b.haupt.every((e) => e.status === "leer") ? "Gib zuerst ein Ergebnis ein oder lass dir die Lösung zeigen." : "Es fehlt noch eine Antwort. Zwischenwerte sind freiwillig.");
     return;
   }
+  const unklar = aufgegeben ? null : [...b.haupt, ...b.kontrolle].find((e) => e.status === "unlesbar");
+  if (unklar) {
+    meldung(`„${x.eingaben[unklar.key].trim().slice(0, 20)}“ ist keine Zahl. Schreib zum Beispiel 1234,56.`);
+    app.querySelector(`input[data-feld="${unklar.key}"]`)?.focus();
+    return;
+  }
   x.ergebnis = { ...b, aufgegeben };
   sitzung.ergebnisse.push(b.richtig);
   // Zeile für die Auswertung: das erste falsche Feld, sonst das erste gefragte
   const e = b.haupt.find((y) => y.status !== "exakt" && y.status !== "richtig") || b.haupt[0], f = x.a.gefragt.find((g) => g.key === e.key);
   const ein = f.art === "wahl" ? f.optionen.find((o) => o.v === x.eingaben[f.key])?.t : esc(x.eingaben[f.key] || "");
-  sitzung.zeilen.push({ name: sitzung.art === "typ" ? f.label : `${esc(themaVon(x.typ).titel)}: ${f.label}`, soll: anzeige(f), falsch: b.richtig ? "" : ein });
+  sitzung.zeilen.push({ name: sitzung.art === "typ" ? `${sitzung.pos + 1}. ${f.label}` : `${esc(themaVon(x.typ).titel)}: ${f.label}`, soll: anzeige(f), falsch: b.richtig ? "" : ein });
   SP.erfasse(x.typ, x.seed, x.stufe, b.richtig);
   render();
   const u = app.querySelector(".ergebnis-satz");
@@ -542,6 +572,7 @@ app.addEventListener("click", (ev) => {
 });
 app.addEventListener("input", (ev) => {
   if (ev.target.matches("[data-suche]")) sucheZeigen(ev.target.value);
+  else if (ev.target.matches("input[data-feld]")) { sitzung.x.eingaben[ev.target.dataset.feld] = ev.target.value; sitzungSichern(); }
   else if (ev.target.closest("[data-grafik]")) grafikNeu(ev.target.closest("[data-grafik]"));
 });
 app.addEventListener("submit", (ev) => { if (ev.target.dataset.form === "antwort") { ev.preventDefault(); pruefen(); } });
@@ -623,6 +654,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
 }
 
 designSetzen();
-if (/^#\/u\//.test(location.hash)) location.hash = "#/";
+sitzungLaden();
+if (/^#\/u\//.test(location.hash) && (!sitzung || location.hash !== uebungsZiel())) location.hash = "#/";
 render();
 { const a = location.hash.split("/")[3]; if (a) document.fonts.ready.then(() => zuAnker(a)); }

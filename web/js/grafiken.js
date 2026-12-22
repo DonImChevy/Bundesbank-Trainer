@@ -169,7 +169,7 @@ function wohlfahrt({ st }) {
     ${st ? k.flaeche([[0, pk], [q, pk], [q, pv], [0, pv]], "fz") : ""}${st ? k.flaeche([[q, pk], [40, 60], [q, pv]], "schraffur") : ""}
     ${k.zug([[0, 20], [78, 98]], "ka")}${k.zug([[0, 100], [84, 16]], "kb")}${k.lot(q, pk)}${st ? `<path class="hilf" d="M${k.p(0, pv)}L${k.p(q, pv)}"/>` : ""}
     ${k.achsen}${k.punkt(q, pk)}${st ? k.punkt(q, pv) : ""}${k.xw(q, de(q, q % 1 ? 1 : 0))}${k.yw(pk, de(pk, pk % 1 ? 1 : 0))}${st ? k.yw(pv, de(pv, pv % 1 ? 1 : 0)) : ""}
-    ${q > 14 ? t(k.X(3), k.Y(pk + q * 0.28) + 5, "KR", "fett") : ""}${q > 14 ? t(k.X(3), k.Y(pv - q * 0.32) + 5, "PR", "fett") : ""}${st >= 14 ? t(k.X(3), k.Y(60) + 5, "Steuer", "fett") : ""}
+    ${q > 14 ? t(k.X(3), k.Y(pk + q * 0.28) + 5, "KR", "fett") : ""}${q > 14 ? t(k.X(3), k.Y(pv - q * 0.32) + 5, "PR", "fett") : ""}${st >= 14 && q >= 24 ? t(k.X(3), k.Y(60) + 5, "Steuer", "fett") : ""}
     ${t(k.X(79), k.Y(100), "Angebot", "t-a", "end")}${t(k.X(88), k.Y(35) - 6, "Nachfrage", "t-b", "end")}`);
 }
 /** Nutzen U = x1 · x2, p2 = 5. Optimum: x1 = E/(2 p1), x2 = E/(2 p2) */
@@ -205,7 +205,7 @@ function islm({ fall }) {
     ${f ? pfeilH(k, 6.2, 36, 74) : ""}${g ? pfeilH(k, 6.6, 172, 210) : ""}
     ${k.achsen}${k.punkt(Y0, 3)}${f || g ? k.punkt(Y1, i1) : ""}
     ${Y1 !== Y0 ? k.xw(Y0, "100", "zart") + k.xw(Y1, String(Y1)) : k.xw(100, "100")}${i1 !== 3 ? k.yw(3, "3 %", "zart") + k.yw(i1, `${i1} %`) : k.yw(3, "3 %")}
-    ${t(k.X(g ? 196 : 178), k.Y(g ? 7.2 - 0.9 : 8.2) - 4, "LM", "t-a", "end")}${t(k.X(f ? 18 : 12), k.Y(f ? 9.9 : 8.2), "IS", "t-b")}`);
+    ${g ? t(k.X(180), k.Y(3.9), "LM", "t-a") : t(k.X(178), k.Y(8.2) - 4, "LM", "t-a", "end")}${t(k.X(f ? 18 : 12), k.Y(f ? 9.9 : 8.2), "IS", "t-b")}`);
 }
 /** AD: P = 10 + a − Y/20, SRAS: P = s + Y/20, Potenzial Y = 100 */
 const SCHOCK = { start: [0, 0], adminus: [-2, 0], adplus: [2, 0], sminus: [0, 2], splus: [0, -2] };
@@ -290,7 +290,7 @@ export const GRAFIKEN = {
     ablesen: ({ d, s }) => [["Preis", `${de(6 + (d + s) / 2, 2)} €`], ["Menge", `${de(40 + 5 * (d - s), (d - s) * 5 % 1 ? 1 : 0)} t`]],
   },
   wohlfahrt: {
-    titel: "Was eine Steuer mit den Renten macht", text: "KR ist die Konsumentenrente, PR die Produzentenrente. Das schraffierte Dreieck bekommt niemand, auch nicht der Staat.",
+    titel: "Was eine Steuer mit den Renten macht", text: "KR ist die Konsumentenrente, PR die Produzentenrente. Das graue Dreieck rechts davon bekommt niemand, auch nicht der Staat.",
     regler: [{ name: "st", label: "Steuer je Stück", min: 0, max: 60, step: 10, start: 20, anzeige: (v) => `${v} €` }], zeichne: wohlfahrt,
     ablesen: ({ st }) => { const q = (80 - st) / 2; return [["Renten zusammen", de(q * q)], ["Steuer", de(st * q)], ["Wohlfahrts&shy;verlust", de((st * st) / 4)]]; },
   },

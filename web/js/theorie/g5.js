@@ -247,7 +247,7 @@ export default {
 
   vgr: {
     leitfrage: "Steigt das BIP, wenn du deinen Babysitter heiratest?",
-    kern: "Nein, es sinkt: Bezahlte Arbeit zählt, unbezahlte nicht. Das **BIP** misst den Wert aller Waren und Dienstleistungen, die in einem Jahr **im Inland** für den **Endverbrauch** hergestellt werden.",
+    kern: "Nein, es sinkt: Bezahlte Arbeit zählt, unbezahlte nicht. Das **BIP** misst den Wert aller Waren und Dienstleistungen, die in einem Jahr **im Inland** für die **Endverwendung** hergestellt werden.",
     quelle: "katalog",
     abschnitte: [
       { h: "Das BIP auf drei Wegen", b: [

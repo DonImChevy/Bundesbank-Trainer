@@ -1,4 +1,4 @@
-// Modulstruktur Grundstudium (Quelle: Modulkatalog, Stand Einstellung 10/2025 – kann 04/2027 leicht abweichen).
+// Modulstruktur Grundstudium (Quelle: Modulkatalog, Einstellungstermin 10/2025 und 10/2026; der für 04/2027 kann leicht abweichen).
 // Themen mit `typ` haben Grundlagen (inhalte/lesen.js) und Aufgaben, alle anderen ein Theoriekapitel (theorie/).
 // `klausur` = Dauer in Minuten laut Ausgestaltungsordnung des Prüfungsamts.
 
@@ -22,6 +22,7 @@ export const MODULE = [
         { id: "fm-tilgung", titel: "Tilgungspläne", typ: "fm-tilgung" },
       ] },
       { id: "G1-3b", name: "Statistik", themen: [
+        { id: "st-begriffe", titel: "Merkmale, Skalen & Häufigkeiten" },
         { id: "st-lage", titel: "Lagemaße", typ: "st-lage" },
         { id: "st-streuung", titel: "Streuungsmaße", typ: "st-streuung" },
         { id: "st-kombinatorik", titel: "Kombinatorik", typ: "st-kombinatorik" },
@@ -33,13 +34,16 @@ export const MODULE = [
         { id: "st-normal", titel: "Normalverteilung", typ: "st-normal" },
       ] },
       { id: "G1-2", name: "Digitale Kompetenzen", themen: [
+        { id: "projekt", titel: "Projektmanagement" },
+        { id: "bpmn", titel: "Prozesse modellieren mit BPMN 2.0" },
+        { id: "daten", titel: "Datenanalyse: Vorgehen & Datenqualität" },
         { id: "db-modell", titel: "Datenbanken: ER-Modell & Normalisierung" },
         { id: "sql", titel: "SQL-Abfragen" },
         { id: "excel", titel: "Excel: Finanzfunktionen & Auswertung" },
-        { id: "bpmn", titel: "Prozesse modellieren mit BPMN 2.0" },
+        { id: "innovation", titel: "Innovation & digitale Transformation" },
         { id: "agil", titel: "Agile Methoden & Design Thinking" },
       ] },
-      { id: "G1-1", name: "Wissenschaftliches Arbeiten", themen: [{ id: "wa", titel: "Wissenschaftlich arbeiten & wirksam lernen" }] },
+      { id: "G1-1", name: "Wissenschaftliches Arbeiten", themen: [{ id: "wa", titel: "Wissenschaftlich arbeiten, Word & Lernen" }] },
     ],
   },
   {
@@ -78,21 +82,22 @@ export const MODULE = [
       { id: "G3-2", name: "Introduction to Central Banking", themen: [
         { id: "geld", titel: "Money: functions & aggregates" },
         { id: "geldschoepfung", titel: "Money creation & central bank balance sheet" },
+        { id: "eu-recht", titel: "EU law and institutions" },
         { id: "eurosystem", titel: "The Eurosystem" },
         { id: "geldpolitik", titel: "Monetary policy" },
         { id: "bundesbank", titel: "Die Deutsche Bundesbank" },
-        { id: "zahlungsverkehr", titel: "Payments & cash cycle" },
+        { id: "bargeld", titel: "Cash logistics" },
+        { id: "zahlungsverkehr", titel: "Payments" },
       ] },
     ],
   },
   {
     id: "G4", name: "Grundlagen der Rechtsordnung", kurz: "Rechtsordnung", lp: 5, klausur: 120, farbe: "g4",
     teile: [
-      { id: "G4a", name: "Staat & Verwaltung", themen: [
+      { id: "G4a", name: "Staat & Grundrechte", themen: [
         { id: "rechtsordnung", titel: "Rechtsquellen & Staatsprinzipien" },
         { id: "grundrechte", titel: "Grundrechte & Verhältnismäßigkeit" },
         { id: "staatsorganisation", titel: "Verfassungsorgane & Gesetzgebung" },
-        { id: "verwaltung", titel: "Verwaltungsakt & Ermessen" },
       ] },
       { id: "G4b", name: "Bürgerliches Recht", themen: [
         { id: "gutachten", titel: "Gutachtenstil & Anspruchsaufbau" },

@@ -3,6 +3,121 @@
 const R = String.raw;
 
 export default {
+  projekt: {
+    leitfrage: "Warum scheitern Projekte, obwohl alle fleißig sind?",
+    kern: "Weil Ziel, Zeit und Kosten **zusammenhängen**. Wer an einem zieht, bewegt die anderen. Projektmanagement macht diesen Zusammenhang sichtbar und klärt, **wer was bis wann** entscheidet.",
+    quelle: "katalog",
+    abschnitte: [
+      { h: "Was ein Projekt ist", b: [
+        { p: "Ein Projekt ist ein Vorhaben, das in seinen Bedingungen **einmalig** ist: Es hat ein klares Ziel, einen Anfang und ein Ende, begrenzte Mittel und eine eigene Organisation (nach DIN 69901). Die jährliche Inventur ist kein Projekt, die Einführung einer neuen Kassensoftware schon." },
+        { p: "Das **magische Dreieck** besteht aus **Leistung, Zeit und Kosten**. Kommt eine neue Funktion hinzu, dauert es länger oder wird teurer. Bleiben beide fest, leidet die Qualität." },
+        { frage: "Der Auftraggeber will zwei Monate früher fertig werden, das Budget bleibt. Was musst du ansprechen?", antwort: "Den **Leistungsumfang**. Wenn Zeit und Kosten feststehen, bleibt nur, weniger zu liefern." },
+      ] },
+      { h: "Fünf Phasen", b: [
+        { schema: [
+          ["Initialisierung", "Idee prüfen, Verantwortliche benennen"],
+          ["Definition", "Ziele, Umfang und Nutzen festlegen, Projektauftrag erteilen"],
+          ["Planung", "Arbeit zerlegen, Termine, Kosten und Risiken planen"],
+          ["Steuerung", "Ist mit Plan vergleichen und gegensteuern"],
+          ["Abschluss", "Ergebnis abnehmen lassen, Erfahrungen festhalten"],
+        ] },
+        { begriffe: [
+          ["Projektstrukturplan", "work breakdown structure", "zerlegt das Projekt in Teilaufgaben und **Arbeitspakete**. Erst danach lassen sich Dauer und Kosten schätzen."],
+          ["Meilenstein", "milestone", "ein Zeitpunkt mit überprüfbarem Ergebnis. Er hat keine Dauer."],
+          ["Kritischer Pfad", "critical path", "die längste Kette voneinander abhängiger Vorgänge. Verzögert sich hier etwas, verschiebt sich das Projektende."],
+          ["Puffer", "float", "Zeit, um die sich ein Vorgang verschieben darf, ohne das Projektende zu verschieben."],
+        ] },
+      ] },
+      { h: "Den kritischen Pfad finden", b: [
+        { beispiel: { titel: "Vier Vorgänge", sv: "A dauert 3 Tage. B (5 Tage) und C (2 Tage) können erst nach A beginnen. D (4 Tage) braucht B und C.", schritte: [
+          ["Weg über B:", "3 + 5 + 4 = 12"],
+          ["Weg über C:", "3 + 2 + 4 = 9"],
+          ["Der längste Weg bestimmt das Ende: A, B und D sind kritisch, das Projekt dauert 12 Tage."],
+          ["C hat Luft. Puffer in Tagen:", "12 - 9 = 3"],
+        ] } },
+      ] },
+      { h: "Vorgehensmodelle", b: [
+        { tab: { kopf: ["Modell", "Idee", "Passt bei"], zeilen: [
+          ["Wasserfall", "Phasen nacheinander, jede wird abgeschlossen", "stabilen Anforderungen"],
+          ["V-Modell", "zu jeder Entwurfsstufe gehört eine Teststufe", "hohen Anforderungen an Nachweis und Qualität"],
+          ["Agil", "kurze Runden mit nutzbaren Zwischenergebnissen", "unklaren, wechselnden Anforderungen"],
+          ["Hybrid", "fester Rahmen, agile Umsetzung", "großen Organisationen mit Berichtspflichten"],
+        ] } },
+      ] },
+      { h: "Projektorganisation", b: [
+        { tab: { kopf: ["Form", "Wer weist an?", "Vorteil", "Nachteil"], zeilen: [
+          ["Stabsorganisation (Einflussorganisation)", "die Linie; die Projektleitung koordiniert nur", "wenig Umstellung", "Projektleitung ohne Macht"],
+          ["Matrixorganisation", "Linie und Projektleitung teilen sich die Weisung", "Fachleute flexibel eingesetzt", "Konflikte durch zwei Vorgesetzte"],
+          ["Reine Projektorganisation", "die Projektleitung allein", "schnell, klare Verantwortung", "Rückkehr in die Linie schwierig, teuer"],
+        ] } },
+      ] },
+      { h: "Stakeholder und Risiken", b: [
+        { matrix: { x: ["viel Interesse", "wenig Interesse"], y: ["viel Einfluss", "wenig Einfluss"], felder: [
+          ["eng einbinden", "früh fragen, mitentscheiden lassen"],
+          ["zufriedenstellen", "auf dem Laufenden halten, nicht überfrachten"],
+          ["informieren", "regelmäßig berichten"],
+          ["beobachten", "geringer Aufwand"],
+        ] } },
+        { p: "Ein **Risiko** bewertest du mit **Eintrittswahrscheinlichkeit mal Schadenshöhe**. Bei 20 % und 50.000 € sind das 10.000 €. Darauf kannst du auf vier Arten reagieren: **vermeiden, vermindern, übertragen** (z. B. versichern) oder **akzeptieren**. Eine **Chance** ist das Gegenstück: eine Abweichung, die dem Projekt nützt." },
+      ] },
+    ],
+    fallen: ["Meilenstein als Arbeitspaket behandelt. Er hat keine Dauer.", "Den kürzesten statt des längsten Wegs als kritischen Pfad genommen.", "Stakeholder mit Shareholder verwechselt. Stakeholder sind alle, die das Projekt betrifft oder die es beeinflussen."],
+    abfrage: [
+      ["Welche drei Größen bilden das magische Dreieck?", "Leistung (Umfang und Qualität), Zeit, Kosten."],
+      ["Welche fünf Projektphasen nennt die DIN 69901?", "Initialisierung, Definition, Planung, Steuerung, Abschluss."],
+      ["Was ist der kritische Pfad?", "Die längste Kette abhängiger Vorgänge. Ihr Puffer ist null, sie bestimmt das Projektende."],
+      ["Welcher Nachteil ist typisch für die Matrixorganisation?", "Mitarbeitende haben zwei Vorgesetzte, daraus entstehen Konflikte."],
+      ["Stakeholder mit viel Einfluss und wenig Interesse: Was tun?", "Zufriedenstellen, aber nicht mit Details überfrachten."],
+      ["Welche vier Reaktionen auf Risiken gibt es?", "Vermeiden, vermindern, übertragen, akzeptieren."],
+    ],
+  },
+  daten: {
+    leitfrage: "Eine Bank will wissen, welche Kunden bald kündigen. Womit fängt sie an?",
+    kern: "Nicht mit den Daten, sondern mit der **Frage**. Das Standardverfahren **CRISP-DM** beginnt beim fachlichen Ziel, und der größte Teil der Arbeit steckt danach im **Aufbereiten der Daten**.",
+    quelle: "katalog",
+    abschnitte: [
+      { h: "CRISP-DM: sechs Phasen", b: [
+        { schema: [
+          ["Business Understanding", "Was soll entschieden werden, woran erkennt man den Erfolg?"],
+          ["Data Understanding", "Welche Daten gibt es, wie gut sind sie?"],
+          ["Data Preparation", "auswählen, bereinigen, zusammenführen"],
+          ["Modeling", "Verfahren auswählen und anwenden"],
+          ["Evaluation", "Beantwortet das Ergebnis die Frage vom Anfang?"],
+          ["Deployment", "in den Alltag übernehmen und überwachen"],
+        ] },
+        { p: "Der Ablauf ist ein **Kreislauf**: Zeigt die Evaluation, dass die Frage falsch gestellt war, beginnt er von vorn." },
+      ] },
+      { h: "Vier Stufen der Analyse", b: [
+        { tab: { kopf: ["Stufe", "Frage", "Beispiel Kündigungen"], zeilen: [
+          ["deskriptiv", "Was ist passiert?", "4 % haben im letzten Jahr gekündigt"],
+          ["diagnostisch", "Warum ist es passiert?", "meist nach einer Gebührenerhöhung"],
+          ["prädiktiv", "Was wird passieren?", "diese 300 Kunden sind gefährdet"],
+          ["präskriptiv", "Was sollen wir tun?", "ihnen ein günstigeres Kontomodell anbieten"],
+        ] } },
+        { p: "**Business Intelligence** blickt vor allem zurück und berichtet. **Business Analytics** schließt Vorhersage und Empfehlung ein." },
+        { frage: "Ein Diagramm zeigt die Barabhebungen der letzten zwölf Monate. Welche Stufe ist das?", antwort: "**Deskriptiv**. Es beschreibt, was war, erklärt aber nichts und sagt nichts voraus." },
+      ] },
+      { h: "Datenqualität", b: [
+        { tab: { kopf: ["Merkmal", "Fehlt es, passiert das"], zeilen: [
+          ["Vollständigkeit", "Bei manchen Kunden fehlt das Geburtsdatum."],
+          ["Korrektheit", "Ein Betrag steht in Cent statt in Euro."],
+          ["Konsistenz", "Der Kunde heißt in zwei Systemen verschieden."],
+          ["Aktualität", "Die Adresse ist drei Jahre alt."],
+          ["Eindeutigkeit", "Derselbe Kunde ist doppelt erfasst."],
+        ] } },
+        { p: "Werden Daten aus mehreren Systemen zusammengeführt, heißt der Weg **ETL**: extrahieren, transformieren, laden. Das Ziel ist oft ein **Data Warehouse**, eine eigene Datenbank nur für Auswertungen." },
+        { merke: "Korrelation ist keine Kausalität. Zwei Größen können zusammen steigen, weil eine dritte beide antreibt." },
+      ] },
+    ],
+    fallen: ["Mit dem Modell begonnen, bevor die fachliche Frage geklärt war.", "Aus einem Zusammenhang auf eine Ursache geschlossen.", "Prädiktiv (Was wird?) und präskriptiv (Was tun?) vertauscht."],
+    abfrage: [
+      ["Nenne die sechs Phasen von CRISP-DM.", "Business Understanding, Data Understanding, Data Preparation, Modeling, Evaluation, Deployment."],
+      ["Welche vier Stufen der Datenanalyse gibt es?", "Deskriptiv, diagnostisch, prädiktiv, präskriptiv."],
+      ["Wofür steht ETL?", "Extrahieren, transformieren, laden: Daten aus Quellsystemen für Auswertungen zusammenführen."],
+      ["Nenne drei Merkmale guter Datenqualität.", "Zum Beispiel Vollständigkeit, Korrektheit, Konsistenz, Aktualität, Eindeutigkeit."],
+      ["Mehr Eisverkauf, mehr Badeunfälle: Was folgt daraus?", "Keine Ursache. Beide steigen mit einer dritten Größe, der Hitze."],
+    ],
+  },
   "db-modell": {
     leitfrage: "Warum speichert eine Bank ihre Kunden nicht einfach in einer großen Excel-Tabelle?",
     kern: "Eine relationale Datenbank speichert jede Information **genau einmal** in der passenden Tabelle und verbindet die Tabellen über **Schlüssel**. So entstehen keine Widersprüche, wenn sich etwas ändert.",
@@ -160,9 +275,9 @@ export default {
     abschnitte: [
       { h: "Zellbezüge", b: [
         { tab: { kopf: ["Schreibweise", "Beim Kopieren", "Typische Verwendung"], zeilen: [
-          ["B2", "Zeile und Spalte wandern mit", "Wert in jeder Zeile neu"],
-          ["$B$2", "bleibt fest", "Zinssatz, der für alle gilt"],
-          ["$B2 / B$2", "nur Spalte bzw. nur Zeile fest", "Tabellen in zwei Richtungen"],
+          ["`B2`", "Zeile und Spalte wandern mit", "Wert in jeder Zeile neu"],
+          ["`$B$2`", "bleibt fest", "Zinssatz, der für alle gilt"],
+          ["`$B2` / `B$2`", "nur Spalte bzw. nur Zeile fest", "Tabellen in zwei Richtungen"],
         ] } },
         { p: "Die Taste F4 schaltet durch die vier Varianten." },
       ] },
@@ -183,10 +298,10 @@ export default {
       ] },
       { h: "Auswerten", b: [
         { tab: { kopf: ["Funktion", "Wofür"], zeilen: [
-          ["=XVERWEIS(Suche;Spalte;Ergebnisspalte)", "Wert nachschlagen, in beide Richtungen"],
-          ["=SVERWEIS(Suche;Bereich;Nr;FALSCH)", "älterer Verweis; Suchspalte muss links stehen, FALSCH = exakte Suche"],
-          ["=SUMMEWENNS(Summe;Bereich;Kriterium)", "bedingte Summe"],
-          ["=WENN(Bedingung;dann;sonst)", "Fallunterscheidung"],
+          ["`=XVERWEIS(Suche;Spalte;Ergebnisspalte)`", "Wert nachschlagen, in beide Richtungen"],
+          ["`=SVERWEIS(Suche;Bereich;Nr;FALSCH)`", "älterer Verweis; Suchspalte muss links stehen, FALSCH = exakte Suche"],
+          ["`=SUMMEWENNS(Summe;Bereich;Kriterium)`", "bedingte Summe"],
+          ["`=WENN(Bedingung;dann;sonst)`", "Fallunterscheidung"],
           ["PivotTable", "große Listen ohne Formeln nach Merkmalen zusammenfassen"],
         ] } },
       ] },
@@ -198,12 +313,71 @@ export default {
     fallen: ["Zinssatz pro Jahr, aber Laufzeit in Monaten: Beides muss zur selben Periode gehören.", "SVERWEIS ohne FALSCH liefert bei unsortierten Daten falsche Treffer.", "Säulendiagramm mit abgeschnittener Achse übertreibt Unterschiede."],
     abfrage: [
       ["Warum darf die Anschaffungsauszahlung nicht in NBW stehen?", "NBW zinst schon den ersten Wert um eine Periode ab. Die Zahlung in t₀ muss außerhalb addiert werden."],
-      ["Was bewirkt $B$2?", "Ein absoluter Bezug: Beim Kopieren bleibt er auf Zelle B2 fest."],
+      ["Was bewirkt `$B$2`?", "Ein absoluter Bezug: Beim Kopieren bleibt er auf Zelle B2 fest."],
       ["Welche Funktion liefert die Annuität eines Darlehens?", "RMZ(Zinssatz; Anzahl Perioden; Darlehensbetrag)."],
       ["Welche Funktion liefert den internen Zinsfuß?", "IKV mit der gesamten Zahlungsreihe einschließlich der Auszahlung in t₀."],
     ],
   },
 
+  innovation: {
+    leitfrage: "Warum setzt sich eine gute Idee in einer Behörde oft nicht durch?",
+    kern: "Weil eine Idee erst dann eine **Innovation** ist, wenn sie **umgesetzt und genutzt** wird. Dazwischen stehen Menschen, die nicht können oder nicht wollen, und **Promotoren**, die beides überwinden.",
+    quelle: "katalog",
+    abschnitte: [
+      { h: "Drei Begriffe, die oft verwechselt werden", b: [
+        { begriffe: [
+          ["Invention", "invention", "die Erfindung, also die neue Idee oder Technik."],
+          ["Innovation", "innovation", "die Idee ist umgesetzt und wird genutzt oder verkauft."],
+          ["Diffusion", "diffusion", "die Neuerung verbreitet sich im Markt oder in der Organisation."],
+        ] },
+        { p: "Neu sein kann ein **Produkt**, ein **Prozess** oder das ganze **Geschäftsmodell**. **Inkrementelle** Innovationen verbessern Bestehendes in kleinen Schritten. **Radikale** brechen mit dem Bisherigen. **Disruptiv** heißt eine Neuerung, die etablierte Anbieter verdrängt." },
+      ] },
+      { h: "Digitalisierung und digitale Transformation", b: [
+        { tab: { paar: 1, kopf: ["Digitalisierung", "Digitale Transformation"], zeilen: [
+          ["Vorhandenes wird digital abgebildet", "Prozesse, Organisation und Geschäftsmodell ändern sich"],
+          ["Papierantrag wird zum PDF", "Der Antrag entfällt, weil die Daten schon vorliegen"],
+          ["Aufgabe der IT", "Aufgabe der Führung"],
+        ] } },
+      ] },
+      { h: "Der Innovationsprozess", b: [
+        { schema: [
+          ["Ideen sammeln", "aus dem Team, von Kunden, aus der Forschung"],
+          ["Bewerten und auswählen", "nach Nutzen, Aufwand und Risiko"],
+          ["Entwickeln und testen", "Prototyp, Pilotbetrieb"],
+          ["Einführen", "schulen, ausrollen, Wirkung messen"],
+        ] },
+        { p: "Zwischen den Phasen liegt jeweils eine Entscheidung: weitermachen, ändern oder abbrechen. So wird Geld nur schrittweise freigegeben (**Stage-Gate-Modell**)." },
+        { p: "**Open Innovation** öffnet diesen Prozess nach außen. **Outside-in** holt Ideen herein, etwa von Hochschulen oder Start-ups. **Inside-out** gibt eigenes Wissen nach außen, etwa über Lizenzen." },
+      ] },
+      { h: "Widerstände und Promotoren", b: [
+        { p: "Widerstand hat zwei Grundformen: Menschen **können nicht** (es fehlt Wissen) oder **wollen nicht** (sie fürchten Nachteile). Beides braucht eine andere Antwort." },
+        { tab: { kopf: ["Promotor", "Überwindet", "Womit"], zeilen: [
+          ["Fachpromotor", "Barrieren des Nichtwissens", "Fachwissen"],
+          ["Machtpromotor", "Barrieren des Nichtwollens", "Position und Entscheidungsmacht"],
+          ["Prozesspromotor", "Barrieren zwischen Abteilungen", "Kenntnis der Organisation, Vermittlung"],
+        ] } },
+        { p: "Eine gute **Innovationskultur** erlaubt Fehler im Kleinen, gibt Zeit zum Ausprobieren und lässt Ideen von unten zu." },
+        { frage: "Ein Abteilungsleiter blockiert ein neues Verfahren, obwohl er es versteht. Welcher Promotor hilft?", antwort: "Der **Machtpromotor**. Es fehlt nicht am Wissen, sondern am Wollen." },
+      ] },
+      { h: "Ideen finden und bewerten", b: [
+        { p: "**Brainstorming** sammelt Ideen laut in der Gruppe, ohne Kritik. Beim **Brainwriting 6-3-5** schreiben sechs Personen je drei Ideen auf und reichen ihr Blatt fünfmal weiter. So entstehen bis zu 6 · 3 · 6 = 108 Ideen." },
+        { beispiel: { titel: "Nutzwertanalyse", sv: "Zwei Ideen, Punkte von 1 bis 10. Gewichte: Nutzen 50 %, Aufwand 30 %, Risiko 20 %. Idee A: 8, 4, 6. Idee B: 6, 9, 7. Viele Punkte bedeuten gut.", schritte: [
+          ["Idee A:", R`0{,}5 \cdot 8 + 0{,}3 \cdot 4 + 0{,}2 \cdot 6 = 4 + 1{,}2 + 1{,}2 = 6{,}4`],
+          ["Idee B:", R`0{,}5 \cdot 6 + 0{,}3 \cdot 9 + 0{,}2 \cdot 7 = 3 + 2{,}7 + 1{,}4 = 7{,}1`],
+          ["B hat den höheren Nutzwert. Das Ergebnis hängt von den Gewichten ab, deshalb legst du sie **vor** der Bewertung fest."],
+        ] } },
+      ] },
+    ],
+    fallen: ["Erfindung und Innovation gleichgesetzt.", "Digitale Transformation auf neue Software verkürzt.", "Fach- und Machtpromotor vertauscht."],
+    abfrage: [
+      ["Was unterscheidet Invention und Innovation?", "Die Invention ist die Idee oder Erfindung. Zur Innovation wird sie erst durch Umsetzung und Nutzung."],
+      ["Was unterscheidet Digitalisierung und digitale Transformation?", "Digitalisierung bildet Vorhandenes digital ab. Die Transformation verändert Prozesse, Organisation und Geschäftsmodell."],
+      ["Welche Barriere überwindet der Machtpromotor?", "Das Nichtwollen, mit Position und Entscheidungsmacht."],
+      ["Welche Barriere überwindet der Fachpromotor?", "Das Nichtwissen, mit Fachwissen."],
+      ["Outside-in oder inside-out: Eine Bank arbeitet mit einem Start-up an einer Idee des Start-ups.", "Outside-in: Wissen kommt von außen herein."],
+      ["Wie viele Ideen liefert die Methode 6-3-5 höchstens?", "108: sechs Blätter mit je sechs Zeilen zu drei Ideen."],
+    ],
+  },
   agil: {
     leitfrage: "Warum plant man ein Softwareprojekt nicht einfach von Anfang bis Ende durch?",
     kern: "Agile Methoden liefern **früh kleine nutzbare Ergebnisse** und passen den Plan nach jeder Rückmeldung an. Design Thinking setzt davor an und klärt, **welches Problem** überhaupt gelöst werden soll.",
@@ -252,6 +426,60 @@ export default {
     ],
   },
 
+  "st-begriffe": {
+    leitfrage: "Warum darfst du aus Schulnoten streng genommen keinen Durchschnitt bilden?",
+    kern: "Weil der Abstand zwischen 1 und 2 nicht nachweislich so groß ist wie der zwischen 4 und 5. Die **Skala** eines Merkmals entscheidet, was du damit rechnen darfst.",
+    quelle: "katalog",
+    abschnitte: [
+      { h: "Wer wird untersucht, was wird gemessen?", b: [
+        { begriffe: [
+          ["Grundgesamtheit", "population", "alle, über die du etwas wissen willst, z. B. alle Kunden einer Bank."],
+          ["Stichprobe", "sample", "der Teil davon, den du wirklich untersuchst."],
+          ["Merkmalsträger", "statistical unit", "eine einzelne untersuchte Einheit, z. B. eine Kundin."],
+          ["Merkmal", "variable", "die Eigenschaft, die dich interessiert, z. B. das Alter."],
+          ["Ausprägung", "value", "der konkrete Wert, z. B. 34 Jahre."],
+        ] },
+        { p: "Die **deskriptive** Statistik beschreibt die vorliegenden Daten. Die **induktive** Statistik schließt von der Stichprobe auf die Grundgesamtheit." },
+      ] },
+      { h: "Drei Skalen", b: [
+        { tab: { kopf: ["Skala", "Was gilt", "Beispiel", "Erlaubtes Lagemaß"], zeilen: [
+          ["nominal", "nur gleich oder verschieden", "Branche, Kontonummer", "Modus"],
+          ["ordinal", "zusätzlich eine Rangfolge", "Rating, Schulnote", "Modus, Median"],
+          ["kardinal (metrisch)", "zusätzlich messbare Abstände", "Alter, Umsatz", "Modus, Median, Mittelwert"],
+        ] } },
+        { p: "Kardinale Merkmale teilen sich weiter auf. Bei der **Verhältnisskala** gibt es einen natürlichen Nullpunkt: 20 € sind doppelt so viel wie 10 €. Bei der **Intervallskala** fehlt er: 20 °C sind nicht doppelt so warm wie 10 °C." },
+        { p: "**Diskret** ist ein Merkmal, dessen Werte du abzählen kannst (Anzahl Konten). **Stetig** ist es, wenn jeder Zwischenwert möglich ist (Dauer eines Gesprächs)." },
+        { frage: "Eine Postleitzahl besteht aus Ziffern. Welche Skala hat sie?", antwort: "**Nominal**. Die Ziffern sind nur Namen, ein Durchschnitt wäre sinnlos." },
+      ] },
+      { h: "Häufigkeiten", b: [
+        { p: "20 Filialen melden, wie viele Automaten sie haben:" },
+        { tab: { kopf: ["Automaten", "absolut", "relativ", "kumuliert"], zeilen: [
+          ["1", "4", "20 %", "20 %"],
+          ["2", "10", "50 %", "70 %"],
+          ["3", "5", "25 %", "95 %"],
+          ["4", "1", "5 %", "100 %"],
+        ] } },
+        { p: "Die kumulierte Häufigkeit liest du so: 70 % der Filialen haben **höchstens** zwei Automaten. Diese Zahlen bilden die **empirische Verteilungsfunktion**." },
+      ] },
+      { h: "Das Histogramm", b: [
+        { p: "Stetige Merkmale fasst du in **Klassen** zusammen. Im Histogramm steht die **Fläche** eines Balkens für die Häufigkeit, nicht die Höhe. Bei ungleich breiten Klassen musst du deshalb umrechnen:" },
+        { formel: R`\text{Höhe} = \frac{\text{relative Häufigkeit}}{\text{Klassenbreite}}`, text: "Diese Höhe heißt Häufigkeitsdichte." },
+        { beispiel: { titel: "Zwei verschieden breite Klassen", sv: "30 % der Kredite liegen zwischen 0 und 10 T€, 40 % zwischen 10 und 50 T€.", schritte: [
+          ["Erste Klasse, Breite 10:", R`\frac{0{,}30}{10} = 0{,}03`],
+          ["Zweite Klasse, Breite 40:", R`\frac{0{,}40}{40} = 0{,}01`],
+          ["Die zweite Klasse enthält mehr Kredite, ihr Balken ist aber nur ein Drittel so hoch."],
+        ] } },
+      ] },
+    ],
+    fallen: ["Aus nominalen Merkmalen einen Mittelwert gebildet.", "Ziffern automatisch für kardinal gehalten.", "Im Histogramm bei ungleichen Klassen die Häufigkeit als Höhe gezeichnet."],
+    abfrage: [
+      ["Welche Lagemaße sind bei ordinalen Merkmalen erlaubt?", "Modus und Median, streng genommen kein arithmetisches Mittel."],
+      ["Rating AAA, AA, A: Welche Skala?", "Ordinal. Es gibt eine Rangfolge, aber keine messbaren Abstände."],
+      ["Was unterscheidet deskriptive und induktive Statistik?", "Deskriptiv beschreibt die vorliegenden Daten, induktiv schließt von der Stichprobe auf die Grundgesamtheit."],
+      ["Diskret oder stetig: die Wartezeit am Schalter?", "Stetig, denn jeder Zwischenwert ist möglich."],
+      ["Wofür steht im Histogramm die Fläche eines Balkens?", "Für die Häufigkeit. Die Höhe ist Häufigkeit geteilt durch Klassenbreite."],
+    ],
+  },
   wa: {
     leitfrage: "Woran erkennt man eine wissenschaftliche Arbeit?",
     kern: "Jede Aussage ist **nachprüfbar**: Entweder ist sie selbst hergeleitet oder sie trägt eine **Quelle**. Alles andere (Gliederung, Zitierstil, Verzeichnisse) dient diesem Zweck.",
@@ -284,7 +512,23 @@ export default {
         { p: "Auslassungen stehen als [...] im Zitat, eigene Ergänzungen in eckigen Klammern. **Ein Plagiat liegt auch vor, wenn ein fremder Gedanke umformuliert und nicht belegt wird.**" },
         { frage: "Muss allgemein bekanntes Wissen belegt werden, etwa dass Frankfurt am Main liegt?", antwort: "Nein. Belegt wird, was nicht allgemein bekannt oder nicht selbst hergeleitet ist." },
       ] },
+      { h: "Word: ein Dokument, das sich selbst nummeriert", b: [
+        { tab: { kopf: ["Funktion", "Wofür"], zeilen: [
+          ["Formatvorlagen", "Überschriften und Text einheitlich gestalten; Grundlage für das Inhaltsverzeichnis"],
+          ["Dokumentvorlage (.dotx)", "Ränder, Schriften und Formatvorlagen für neue Dokumente mitgeben"],
+          ["Feldfunktionen", "Inhalte, die Word selbst einsetzt: Seitenzahl, Inhaltsverzeichnis, Querverweis, Datum"],
+          ["Fußnoten", "Belege und Anmerkungen am Seitenende, automatisch nummeriert"],
+          ["Abschnittswechsel", "römische Seitenzahlen im Verzeichnis, arabische im Text"],
+        ] } },
+        { p: "Felder aktualisieren sich nicht immer von allein. Alles markieren mit **Strg + A**, dann **F9** drücken." },
+        { frage: "Das Inhaltsverzeichnis bleibt leer, obwohl die Überschriften groß und fett sind. Woran liegt es?", antwort: "Sie sind nur von Hand formatiert. Word erkennt Überschriften an der **Formatvorlage** (Überschrift 1, 2, 3)." },
+      ] },
       { h: "Lernen, das wirkt", b: [
+        { tab: { kopf: ["Strategie", "Was sie steuert", "Beispiel"], zeilen: [
+          ["kognitiv", "die Verarbeitung des Stoffs", "zusammenfassen, verknüpfen, üben"],
+          ["metakognitiv", "das eigene Lernen", "planen, sich prüfen, Vorgehen anpassen"],
+          ["Ressourcenstrategien", "die Bedingungen", "Zeit, Arbeitsplatz, Lerngruppe"],
+        ] } },
         { p: "Die Lernforschung findet zwei Techniken besonders wirksam: **aktives Abrufen** (sich abfragen statt noch einmal lesen) und **verteiltes Lernen** (mehrere kurze Einheiten über Tage). Markieren und Wiederlesen fühlen sich gut an, bringen aber wenig." },
       ] },
     ],
@@ -293,6 +537,8 @@ export default {
       ["Nenne die drei Gütekriterien.", "Objektivität, Reliabilität, Validität."],
       ["Reliabel, aber nicht valide: ein Beispiel?", "Eine Waage, die immer gleich viel zu viel anzeigt: wiederholbar, aber falsch."],
       ["Muss ein indirektes Zitat belegt werden?", "Ja. Ohne Beleg ist auch ein umformulierter fremder Gedanke ein Plagiat."],
+      ["Welche drei Arten von Lernstrategien gibt es?", "Kognitive (Stoff verarbeiten), metakognitive (eigenes Lernen steuern) und Ressourcenstrategien (Zeit, Ort, Hilfe)."],
+      ["Wozu dienen Formatvorlagen in Word?", "Sie gestalten Text einheitlich und sagen Word, was eine Überschrift ist. Daraus entsteht das Inhaltsverzeichnis."],
       ["Welche zwei Lerntechniken sind besonders wirksam?", "Aktives Abrufen und verteiltes Lernen."],
     ],
   },

@@ -1,4 +1,6 @@
 // Theoriekapitel: vollständig, rechnerisch stimmig, darstellbar.
+import { inline } from "../web/js/bausteine.js";
+import { suche, DEUTSCH } from "../web/js/nachschlagen.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import katex from "../web/vendor/katex/katex.mjs";
@@ -101,4 +103,24 @@ test("Schreibweise: kein Gedankenstrich-Minus, Prozent mit Leerzeichen, keine ge
     assert.ok(!/\s-\s/.test(t), `${id}: ${t.slice(0, 80)}`);
     if (k.sprache !== "en") assert.ok(!t.includes('"'), `${id}: ${t.slice(0, 80)}`);
   }
+});
+
+test("Suche findet auch Wörter aus Tabellen, Beispielen und Fragen", () => {
+  for (const [q, thema] of [["Hurwicz", "entscheidung"], ["LCR", "aufsicht"], ["SVERWEIS", "excel"], ["Kapitalerhaltungspuffer", "aufsicht"], ["Machtpromotor", "innovation"], ["Kritischer Pfad", "projekt"], ["Subsidiarity", "eu-recht"], ["$B$2", "excel"]]) {
+    const t = suche(q);
+    assert.ok(t.some((e) => e.thema === thema), `„${q}“ führt nicht zu ${thema}`);
+    assert.ok(t.some((e) => (e.titel + e.text).toLowerCase().includes(q.toLowerCase().split(" ")[0])), `„${q}“ steht nicht im gezeigten Text`);
+  }
+});
+
+test("Englische Kapitel sind auch mit deutschen Wörtern zu finden", () => {
+  for (const [q, thema] of [["digitaler Euro", "zahlungsverkehr"], ["Falschgeld", "bargeld"], ["Anwendungsvorrang", "eu-recht"], ["Leitzins", "geldpolitik"]]) assert.ok(suche(q).some((e) => e.thema === thema), q);
+  for (const [id, k] of Object.entries(KAPITEL)) if (k.sprache === "en") assert.ok(DEUTSCH[id], `${id}: deutsche Suchwörter fehlen`);
+});
+
+test("Zellbezüge bleiben Text und werden nicht als Formel gesetzt", () => {
+  const h = inline("Bezug `$B$2` und `$B2`, aber $x^2$ ist eine Formel");
+  assert.match(h, /<code>\$B\$2<\/code>/);
+  assert.match(h, /<code>\$B2<\/code>/);
+  assert.match(h, /katex/);
 });

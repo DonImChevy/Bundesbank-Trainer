@@ -1,6 +1,7 @@
 // Fortschritt je Thema und Modul. Ein fertiges Thema druckt ein Stück der Modulfigur.
 import { ALLE_THEMEN, THEMA, MODULE } from "./module.js";
 import { KAPITEL, frageId, lesezeit } from "./theorie/index.js";
+import { LESEN } from "./inhalte/lesen.js";
 import * as SP from "./speicher.js";
 
 export const themenVon = (modul) => ALLE_THEMEN.filter((t) => t.modul === modul);
@@ -20,8 +21,8 @@ export function modulStand(modul, { jetzt = null, frisch = null } = {}) {
   const stand = l.map((t) => (t.id === frisch ? "frisch" : fertig(t.id) ? 1 : t.id === jetzt ? "jetzt" : 0));
   return { stand, fertig: l.filter((t) => fertig(t.id)).length, gesamt: l.length };
 }
-/** Bearbeitungszeit in Minuten */
-export const minuten = (id) => (KAPITEL[id] ? lesezeit(KAPITEL[id]) : 6);
+/** Bearbeitungszeit in Minuten; Rechenthemen: Lesen, je Formel eine Minute, zwei für das Beispiel */
+export const minuten = (id) => { const l = LESEN[id]; return l ? Math.round(JSON.stringify([l.kern, l.vorgehen, l.signal, l.fallen]).split(/\s+/).length / 110 + l.formeln.length + 2) : lesezeit(KAPITEL[id]); };
 
 /** Vorschlag zum Weiterlesen: letztes offenes Kapitel, sonst das nächste offene danach */
 export function naechstes() {

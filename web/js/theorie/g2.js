@@ -36,6 +36,14 @@ export default {
         ] } },
         { merke: "**Keine Buchung ohne Beleg.** Bücher und Abschlüsse sind zehn, Buchungsbelege grundsätzlich acht und Handelsbriefe sechs Jahre aufzubewahren. Bei Banken gelten auch für Buchungsbelege zehn Jahre (§ 257 Abs. 4 HGB)." },
       ] },
+      { h: "Wozu ist die Bilanz da? Zwei Theorien", b: [
+        { tab: { kopf: ["", "Statisch", "Dynamisch"], zeilen: [
+          ["Hauptzweck", "das **Vermögen** am Stichtag zeigen", "den **Erfolg** des Jahres richtig messen"],
+          ["Im Mittelpunkt", "die Bilanz", "die GuV"],
+          ["Die Bilanz ist", "ein Verzeichnis von Vermögen und Schulden", "ein Speicher für Zahlungen, die noch nicht erfolgswirksam waren"],
+        ] } },
+        { p: "Die statische Sicht verbindet man vor allem mit Heinrich Nicklisch, die dynamische mit Eugen Schmalenbach. Fritz Schmidts **organische** Theorie will beides zugleich und rechnet mit Wiederbeschaffungswerten. Das HGB enthält beides: Rechnungsabgrenzungsposten passen nur zur dynamischen Sicht, der Gläubigerschutz zur statischen." },
+      ] },
     ],
     fallen: ["Eigenkapital mit Bankguthaben verwechselt.", "Inventur und Inventar vertauscht: Inventur ist die Tätigkeit.", "Aktiva nach Fälligkeit statt nach Liquidität sortiert. Nach § 266 HGB steht das am schwersten verwertbare Vermögen oben."],
     abfrage: [
@@ -43,6 +51,7 @@ export default {
       ["Was ist der Unterschied zwischen Inventur und Inventar?", "Inventur ist die Bestandsaufnahme (Tätigkeit), Inventar das ausführliche Bestandsverzeichnis."],
       ["Wann gehört ein Gegenstand zum Anlagevermögen?", "Wenn er dazu bestimmt ist, dauernd dem Geschäftsbetrieb zu dienen (§ 247 Abs. 2 HGB)."],
       ["Welche Grenzen gelten für die Befreiung nach § 241a HGB?", "Höchstens 800.000 € Umsatzerlöse und höchstens 80.000 € Jahresüberschuss an zwei aufeinanderfolgenden Abschlussstichtagen, nur für Einzelkaufleute."],
+      ["Statische oder dynamische Bilanztheorie: Welche stellt den Erfolg in den Mittelpunkt?", "Die dynamische. Die statische will das Vermögen am Stichtag zeigen."],
       ["Was verlangt das Verrechnungsverbot?", "Posten der Aktivseite dürfen nicht mit Posten der Passivseite und Aufwendungen nicht mit Erträgen verrechnet werden."],
     ],
   },
@@ -238,6 +247,10 @@ export default {
         ] } },
         { p: "Der Handelsbestand ist die große Ausnahme vom Realisationsprinzip: Hier erscheinen auch **unrealisierte** Gewinne." },
       ] },
+      { h: "Kundenaufträge: das Kommissionsgeschäft", b: [
+        { p: "Kauft ein Kunde über seine Bank Aktien, handelt die Bank meist als **Kommissionärin**: im **eigenen Namen**, aber für **fremde Rechnung** (§ 383 HGB). Die Aktien gehören dem Kunden und stehen deshalb nicht in der Bilanz der Bank. Ihr Ertrag ist die **Provision**." },
+        { buchung: { text: "Kunde kauft Aktien für 5.000 €, Provision 25 €, Lieferung über die Wertpapiersammelbank", soll: [["Kundenkontokorrent", 5025]], haben: [["Verrechnungskonto Wertpapiersammelbank", 5000], ["Provisionserträge", 25]] } },
+      ] },
       { h: "Vorsorge gegen allgemeine Bankrisiken", b: [
         { p: "**Still** (§ 340f HGB): Forderungen und Wertpapiere der Liquiditätsreserve dürfen niedriger angesetzt werden, die Reserve beträgt höchstens **4 %** des Gesamtbetrags. Von außen sieht man das nicht. **Offen** (§ 340g HGB): der sichtbare Passivposten „Fonds für allgemeine Bankrisiken“." },
       ] },
@@ -247,6 +260,7 @@ export default {
       ["Nach welchem Prinzip ist die Bankbilanz gegliedert?", "Nach abnehmender Liquidität: Barreserve zuerst."],
       ["Wie bucht die Bank eine Bareinzahlung des Kunden?", "Kasse an Kundenkontokorrent."],
       ["EWB, PWB, Direktabschreibung: Wann was?", "EWB bei zweifelhafter, Direktabschreibung bei uneinbringlicher Forderung, PWB für das latente Risiko des übrigen Bestands."],
+      ["In wessen Namen und auf wessen Rechnung handelt ein Kommissionär?", "Im eigenen Namen, für fremde Rechnung (§ 383 HGB)."],
       ["Wie wird der Handelsbestand bewertet?", "Zum beizulegenden Zeitwert abzüglich eines Risikoabschlags (§ 340e Abs. 3 HGB)."],
       ["Was unterscheidet § 340f und § 340g HGB?", "§ 340f: stille Vorsorgereserven, höchstens 4 %. § 340g: offen ausgewiesener Fonds für allgemeine Bankrisiken."],
     ],
@@ -345,6 +359,19 @@ export default {
         ] } },
         { p: "Grenze der Vollkostenrechnung: Sie verteilt **Fixkosten** auf Stück, obwohl sie von der Menge unabhängig sind. Für kurzfristige Entscheidungen, etwa einen Zusatzauftrag, zählt deshalb der **Deckungsbeitrag** = Preis − variable Stückkosten." },
       ] },
+      { h: "Vom Stück zum Betriebsergebnis", b: [
+        { p: "Die Ergebnisrechnung stellt den Kosten die Erlöse gegenüber. Es gibt zwei Wege mit demselben Ergebnis:" },
+        { tab: { paar: 1, kopf: ["Gesamtkostenverfahren", "Umsatzkostenverfahren"], zeilen: [
+          ["alle Kosten der Periode", "nur Kosten der **verkauften** Stücke"],
+          ["gegliedert nach Kostenarten", "gegliedert nach Funktionen oder Produkten"],
+          ["Bestandsänderungen müssen dazu", "Bestandsänderungen sind schon berücksichtigt"],
+        ] } },
+        { beispiel: { titel: "Beide Wege im Vergleich", sv: "100 Stück hergestellt, 80 verkauft zu je 50 €. Herstellkosten 30 € je Stück, Verwaltung und Vertrieb zusammen 600 €.", schritte: [
+          ["Umsatzkostenverfahren: Erlöse minus Herstellkosten der 80 verkauften Stück minus Verwaltung und Vertrieb.", R`4\,000 - 2\,400 - 600 = 1\,000\ €`],
+          ["Gesamtkostenverfahren: Die 20 Stück auf Lager erhöhen die Leistung.", R`20 \cdot 30 = 600\ €`],
+          ["Erlöse plus Bestandserhöhung minus alle Kosten:", R`4\,000 + 600 - 3\,000 - 600 = 1\,000\ €`],
+        ] } },
+      ] },
     ],
     fallen: ["Verwaltungs- und Vertriebsgemeinkosten auf die Einzelkosten statt auf die Herstellkosten bezogen.", "Skonto und Rabatt auf Hundert gerechnet.", "Über- und Unterdeckung verwechselt: Überdeckung heißt, es wurde mehr verrechnet als angefallen."],
     abfrage: [
@@ -352,6 +379,7 @@ export default {
       ["Worauf beziehen sich Verwaltungs- und Vertriebszuschlag?", "Auf die Herstellkosten."],
       ["Schema der Zuschlagskalkulation bis zu den Selbstkosten?", "Material-EK + MGK + Fertigungs-EK + FGK (+ Sondereinzelkosten der Fertigung) = Herstellkosten; + VwGK + VtGK (+ Sondereinzelkosten des Vertriebs) = Selbstkosten."],
       ["Barverkaufspreis 490 €, 2 % Skonto: Zielverkaufspreis?", "490 / 0,98 = 500 €."],
+      ["Was muss man im Gesamtkostenverfahren zusätzlich berücksichtigen?", "Bestandsänderungen: Eine Erhöhung kommt zu den Erlösen, eine Minderung wird abgezogen."],
       ["Was ist der Deckungsbeitrag je Stück?", "Preis minus variable Stückkosten."],
     ],
   },
@@ -393,10 +421,12 @@ export default {
         { p: "**Shareholder** sind nur die Eigentümer. **Stakeholder** sind alle, die ein berechtigtes Interesse am Unternehmen haben: Beschäftigte, Kunden, Lieferanten, Gläubiger, Staat, Gesellschaft." },
       ] },
       { h: "Rechtsformen im Überblick", b: [
-        { tab: { kopf: ["", "Einzelkaufmann", "OHG", "KG", "GmbH", "AG"], zeilen: [
-          ["Haftung", "unbeschränkt", "alle unbeschränkt", "Komplementär unbeschränkt, Kommanditist bis zur Haftsumme", "Gesellschaftsvermögen", "Gesellschaftsvermögen"],
-          ["Mindestkapital", "–", "–", "–", "25.000 €", "50.000 €"],
-          ["Leitung", "Inhaber", "Gesellschafter", "Komplementär", "Geschäftsführer", "Vorstand"],
+        { tab: { kopf: ["Rechtsform", "Wer haftet?", "Leitung", "Kapital"], zeilen: [
+          ["Einzelkaufmann", "Inhaber mit allem, was er hat", "Inhaber", "–"],
+          ["OHG", "alle Gesellschafter unbeschränkt", "Gesellschafter", "–"],
+          ["KG", "Komplementär unbeschränkt, Kommanditist nur bis zur Haftsumme", "Komplementär", "–"],
+          ["GmbH", "nur das Gesellschaftsvermögen", "Geschäftsführer", "25.000 €"],
+          ["AG", "nur das Gesellschaftsvermögen", "Vorstand", "50.000 €"],
         ] } },
       ] },
     ],
@@ -495,7 +525,7 @@ export default {
           ["Maximin (Wald)", "sehr vorsichtig: bestes schlechtestes Ergebnis", "−20", "10", "**25**", "A₃"],
           ["Maximax", "optimistisch: bestes bestes Ergebnis", "**100**", "60", "30", "A₁"],
           ["Hurwicz, α = 0,4", "Mischung aus beidem", "28", "**30**", "27", "A₂"],
-          ["Laplace", "alle Zustände gleich wahrscheinlich", "**40**", "**40**", "28,33", "A₁ oder A₂"],
+          ["Laplace", "alle Zustände gleich wahrscheinlich", "**40**", "**40**", "28,33", "A₁, A₂"],
           ["Savage-Niehans", "kleinstes größtes Bedauern", "45", "**40**", "70", "A₂"],
         ] } },
         { beispiel: { titel: "Hurwicz Schritt für Schritt", sv: "α ist der Optimismusparameter: α gewichtet das Maximum, 1 − α das Minimum. Hier α = 0,4.", schritte: [

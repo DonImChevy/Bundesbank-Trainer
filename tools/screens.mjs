@@ -1,5 +1,6 @@
 // Screenshots der wichtigsten Seiten und JS-Fehler/Überlauf melden.
 // Vorher: cd web && python3 -m http.server 8765 &   Aufruf: node tools/screens.mjs <ordner> [breite] [hell|dunkel|beide] [alle]
+// SCHRIFT=130 prüft mit vergrößerter Systemschrift.
 // „alle“ öffnet zusätzlich jedes Kapitel und prüft Überlauf, Textüberlappung in Grafiken und Fehler (ohne Bild).
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
@@ -18,10 +19,11 @@ const STAND = () => {
 };
 for (const schema of wahl === "beide" ? ["hell", "dunkel"] : [wahl]) {
   const ctx = await browser.newContext({ viewport: { width: +breite, height: +breite < 700 ? 900 : 860 }, colorScheme: schema === "hell" ? "light" : "dark", serviceWorkers: "block", hasTouch: +breite < 1200, isMobile: +breite < 700 });
+  if (process.env.SCHRIFT) await ctx.addInitScript((p) => addEventListener("DOMContentLoaded", () => { document.documentElement.style.fontSize = p + "%"; }), process.env.SCHRIFT);
   const page = await ctx.newPage();
   page.on("pageerror", (e) => melde("JS-Fehler: " + e.message));
   page.on("console", (m) => { if (m.type() === "error") melde("Konsole: " + m.text()); });
-  const pruefe = async (name, seite = page) => { const u = await seite.evaluate(() => (document.documentElement.scrollWidth > innerWidth + 1 ? [...document.querySelectorAll("main *")].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest(".tabelle-rahmen,.tex,.weg,.b-code,.figur")).slice(0, 3).map((e) => e.tagName + "." + e.getAttribute("class")).join(" ") || "?" : "")); if (u) melde(`Überlauf ${name}: ${u}`); };
+  const pruefe = async (name, seite = page) => { const u = await seite.evaluate((B) => (document.documentElement.scrollWidth > B + 1 ? [...document.querySelectorAll("main *")].filter((e) => e.getBoundingClientRect().right > B + 1 && !e.closest(".tabelle-rahmen,.tex,.weg,.b-code,.figur")).slice(0, 3).map((e) => e.tagName + "." + e.getAttribute("class")).join(" ") || "?" : ""), +breite); if (u) melde(`Überlauf ${name}: ${u}`); };
   const shot = async (name) => { await pruefe(name); await page.waitForTimeout(80); await page.screenshot({ path: `${ordner}/${name}-${breite}-${schema}.png`, fullPage: true }); };
   const geh = async (h) => { await page.goto(BASIS + "#/" + h); await page.waitForSelector("main"); await page.evaluate(() => document.fonts.ready); };
   await geh(""); await shot("start-neu");
@@ -38,7 +40,7 @@ for (const schema of wahl === "beide" ? ["hell", "dunkel"] : [wahl]) {
     q.on("pageerror", (e) => melde("JS-Fehler: " + e.message));
     for (const t of ALLE_THEMEN.filter((_, i) => i % 4 === k)) {
       await q.goto(BASIS + "#/l/" + t.id); await q.waitForSelector("[data-kapitel=\"" + t.id + "\"]"); await q.evaluate(() => document.fonts.ready);
-      for (const x of await q.$$("[data-a=alleSchritte]")) await x.click();
+      await q.evaluate(() => document.querySelectorAll("[data-a=alleSchritte]").forEach((x) => x.click()));
       await pruefe(t.id, q);
       const ueb = await q.evaluate(() => [...document.querySelectorAll("svg.dia")].flatMap((s) => { const l = [...s.querySelectorAll("text")].map((x) => [x.textContent, x.getBoundingClientRect()]), a = s.getBoundingClientRect(), r = []; l.forEach(([n, p], i) => { if (p.left < a.left - 3 || p.right > a.right + 3) r.push("ragt hinaus: " + n); l.slice(i + 1).forEach(([m, z]) => { if (p.left < z.right - 1 && z.left < p.right - 1 && p.top < z.bottom - 4 && z.top < p.bottom - 4) r.push(`${n} × ${m}`); }); }); return r; }));
       if (ueb.length) melde(`Grafik ${t.id}: ${ueb.join(", ")}`);
