@@ -251,3 +251,26 @@ export const LESEN = {
     begriffe: [["Normalverteilung", "normal distribution"], ["Standardnormalverteilung", "standard normal distribution"], ["Standardisieren", "standardization (z-score)"], ["Quantil", "quantile"], ["Glockenkurve", "bell curve"]],
   },
 };
+
+/** Leitfrage im Kapitelkopf der Rechenthemen */
+export const LEITFRAGEN = {
+  "fm-aufzinsen": "Wie viel sind 1.000 € in zehn Jahren wert, wenn die Zinsen stehen bleiben?",
+  "fm-abzinsen": "Was sind 1.000 €, die du erst in fünf Jahren bekommst, heute wert?",
+  "fm-unterjaehrig": "Warum ist 1 % im Monat mehr als 12 % im Jahr?",
+  "fm-linear": "Warum kostet derselbe Kredit nach act/360 mehr als nach 30/360?",
+  "fm-stueckzinsen": "Du kaufst eine Anleihe mitten im Jahr. Wem gehört der nächste Kupon?",
+  "fm-rente": "Wie viel musst du jedes Jahr sparen, um in 20 Jahren 50.000 € zu haben?",
+  "fm-kapitalwert": "Eine Maschine kostet heute Geld und bringt später welches. Lohnt sie sich?",
+  "fm-annuitaet": "Wie viel wirft eine Investition jedes Jahr gleichmäßig ab?",
+  "fm-izf": "Bei welchem Zinssatz lohnt sich eine Investition gerade noch?",
+  "fm-tilgung": "Warum zahlst du am Anfang eines Kredits so viel Zinsen und so wenig Schulden zurück?",
+  "st-lage": "Warum sagt der Durchschnittslohn oft wenig über den typischen Lohn?",
+  "st-streuung": "Zwei Fonds bringen im Schnitt 5 %. Warum schläfst du mit dem einen besser?",
+  "st-kombinatorik": "Wie viele vierstellige PINs gibt es, und wann zählt die Reihenfolge?",
+  "st-wkt": "Der Test schlägt an. Wie wahrscheinlich ist der Geldschein wirklich falsch?",
+  "st-zufallsvariable": "Welchen Gewinn kannst du bei einem unsicheren Geschäft im Schnitt erwarten?",
+  "st-binomial": "Zehn Kredite, jeder fällt mit 2 % aus. Wie wahrscheinlich ist genau ein Ausfall?",
+  "st-poisson": "Im Schnitt kommen vier Kunden pro Stunde. Wie oft kommen gar keine?",
+  "st-gleich": "Der Bus fährt alle zehn Minuten. Wie lange wartest du im Schnitt?",
+  "st-normal": "Wie selten ist ein Kursverlust von mehr als zwei Standardabweichungen?",
+};

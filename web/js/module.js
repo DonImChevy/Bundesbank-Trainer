@@ -1,12 +1,13 @@
 // Modulstruktur Grundstudium (Quelle: Modulkatalog, Stand Einstellung 10/2025 – kann 04/2027 leicht abweichen).
-// Themen mit `typ` sind aktiv (Lesen + Üben). Themen ohne `typ` sind geplant und werden als „folgt“ angezeigt.
+// Themen mit `typ` haben Grundlagen (inhalte/lesen.js) und Aufgaben, alle anderen ein Theoriekapitel (theorie/).
+// `klausur` = Dauer in Minuten laut Ausgestaltungsordnung des Prüfungsamts.
 
 import * as FM from "./aufgaben/fima.js";
 import * as ST from "./aufgaben/statistik.js";
 
 export const MODULE = [
   {
-    id: "G1", name: "Methodische Grundlagen & digitale Kompetenzen", kurz: "Methoden & Digitales", lp: 7, farbe: "g1",
+    id: "G1", name: "Methodische Grundlagen & digitale Kompetenzen", kurz: "Methoden und Digitales", lp: 7, klausur: 180, farbe: "g1",
     teile: [
       { id: "G1-3a", name: "Finanzmathematik", themen: [
         { id: "fm-aufzinsen", titel: "Aufzinsen & Zinseszins", typ: "fm-aufzinsen" },
@@ -32,58 +33,93 @@ export const MODULE = [
         { id: "st-normal", titel: "Normalverteilung", typ: "st-normal" },
       ] },
       { id: "G1-2", name: "Digitale Kompetenzen", themen: [
-        { id: "sql", titel: "SQL-Abfragen (Kernbank-Datenmodell)" },
-        { id: "er", titel: "ER-Modell & Normalisierung" },
-        { id: "bpmn", titel: "BPMN 2.0" },
+        { id: "db-modell", titel: "Datenbanken: ER-Modell & Normalisierung" },
+        { id: "sql", titel: "SQL-Abfragen" },
+        { id: "excel", titel: "Excel: Finanzfunktionen & Auswertung" },
+        { id: "bpmn", titel: "Prozesse modellieren mit BPMN 2.0" },
         { id: "agil", titel: "Agile Methoden & Design Thinking" },
       ] },
-      { id: "G1-1", name: "Wissenschaftliches Arbeiten", themen: [{ id: "wa", titel: "Lerntechniken, Prüfungsarten, formale Regeln" }] },
+      { id: "G1-1", name: "Wissenschaftliches Arbeiten", themen: [{ id: "wa", titel: "Wissenschaftlich arbeiten & wirksam lernen" }] },
     ],
   },
   {
-    id: "G2", name: "Allgemeine BWL 1", kurz: "BWL & Accounting", lp: 7, farbe: "g2",
+    id: "G2", name: "Allgemeine BWL 1", kurz: "BWL und Accounting", lp: 7, klausur: 180, farbe: "g2",
     teile: [
-      { id: "G2-2", name: "Accounting 1", themen: [
-        { id: "buchungssaetze", titel: "Buchungssätze (doppelte Buchführung)" },
-        { id: "jahresabschluss", titel: "HGB-Jahresabschluss: Inventur, GoB, Ansatz, Bewertung" },
-        { id: "bankabschluss", titel: "Jahresabschluss von Banken" },
-        { id: "kostenrechnung", titel: "Kostenarten-, Kostenstellen-, Kostenträgerrechnung (BAB, Zuschlagskalkulation)" },
-      ] },
       { id: "G2-1", name: "Einführung in die BWL", themen: [
-        { id: "entscheidung", titel: "Entscheidungsregeln unter Unsicherheit" },
-        { id: "bestellmenge", titel: "Optimale Bestellmenge" },
-        { id: "bwl-grundbegriffe", titel: "Grundbegriffe, Ziele, Planung" },
+        { id: "bwl-grundbegriffe", titel: "Grundbegriffe, Kennzahlen & Ziele" },
+        { id: "fuehrung", titel: "Unternehmensführung & Organisation" },
+        { id: "entscheidung", titel: "Entscheidungstheorie" },
+        { id: "bestellmenge", titel: "Beschaffung & optimale Bestellmenge" },
+        { id: "produktion", titel: "Produktion & Gewinnschwelle" },
+        { id: "marketing", titel: "Marketing" },
+      ] },
+      { id: "G2-2", name: "Accounting 1", themen: [
+        { id: "bilanz-inventur", titel: "Inventur, Bilanz & GoB" },
+        { id: "buchungssaetze", titel: "Buchungssätze & Konten" },
+        { id: "buchen-abschluss", titel: "Abschreibung, Abgrenzung, Rückstellungen" },
+        { id: "bewertung", titel: "Ansatz & Bewertung nach HGB" },
+        { id: "bankabschluss", titel: "Jahresabschluss von Banken" },
+        { id: "kostenarten", titel: "Kostenrechnung: Begriffe & Aufbau" },
+        { id: "kalkulation", titel: "BAB & Zuschlagskalkulation" },
       ] },
     ],
   },
   {
-    id: "G3", name: "Grundlagen der Kreditwirtschaft", kurz: "Banken & Eurosystem", lp: 8, farbe: "g3",
+    id: "G3", name: "Grundlagen der Kreditwirtschaft", kurz: "Banken und Eurosystem", lp: 8, klausur: 180, farbe: "g3",
     teile: [
       { id: "G3-1", name: "Kreditwesen & Bankwirtschaft", themen: [
-        { id: "bankfunktionen", titel: "Funktionen & Geschäftsmodelle, Drei-Säulen-System" },
-        { id: "aufsicht", titel: "Regulierung & Aufsicht (SSM, BaFin, Bundesbank)" },
+        { id: "bankfunktionen", titel: "Was Banken leisten" },
+        { id: "bankensystem", titel: "Drei-Säulen-System" },
+        { id: "aktiv-passiv", titel: "Einlagen, Kredite & Sicherheiten" },
+        { id: "aufsicht", titel: "Regulierung & Bankenaufsicht" },
+        { id: "einlagensicherung", titel: "Einlagensicherung" },
+        { id: "banken-trends", titel: "FinTech, Klimarisiken & Governance" },
       ] },
-      { id: "G3-2", name: "Introduction to Central Banking (EN)", themen: [
+      { id: "G3-2", name: "Introduction to Central Banking", themen: [
+        { id: "geld", titel: "Money: functions & aggregates" },
         { id: "geldschoepfung", titel: "Money creation & central bank balance sheet" },
-        { id: "eurosystem", titel: "Eurosystem, ECB/ESCB, independence" },
-        { id: "zahlungsverkehr", titel: "Payments: cash cycle, transfers, direct debits, cards" },
+        { id: "eurosystem", titel: "The Eurosystem" },
+        { id: "geldpolitik", titel: "Monetary policy" },
+        { id: "bundesbank", titel: "Die Deutsche Bundesbank" },
+        { id: "zahlungsverkehr", titel: "Payments & cash cycle" },
       ] },
     ],
   },
   {
-    id: "G4", name: "Grundlagen der Rechtsordnung", kurz: "GG, BGB, HGB", lp: 5, farbe: "g4",
-    teile: [{ id: "G4", name: "Recht", themen: [
-      { id: "staatsrecht", titel: "Staatsrecht: Rechtsquellen, Grundrechte, Staatsorganisation" },
-      { id: "bgb", titel: "BGB: Vertragsrecht, gesetzliche Schuldverhältnisse, Sachenrecht" },
-      { id: "hgb", titel: "HGB: Kaufmann, Handelsregister, Prokura" },
-    ] }],
+    id: "G4", name: "Grundlagen der Rechtsordnung", kurz: "Rechtsordnung", lp: 5, klausur: 120, farbe: "g4",
+    teile: [
+      { id: "G4a", name: "Staat & Verwaltung", themen: [
+        { id: "rechtsordnung", titel: "Rechtsquellen & Staatsprinzipien" },
+        { id: "grundrechte", titel: "Grundrechte & Verhältnismäßigkeit" },
+        { id: "staatsorganisation", titel: "Verfassungsorgane & Gesetzgebung" },
+        { id: "verwaltung", titel: "Verwaltungsakt & Ermessen" },
+      ] },
+      { id: "G4b", name: "Bürgerliches Recht", themen: [
+        { id: "gutachten", titel: "Gutachtenstil & Anspruchsaufbau" },
+        { id: "vertrag", titel: "Willenserklärung & Vertrag" },
+        { id: "schuldverhaeltnisse", titel: "Kauf, Pflichtverletzung, Delikt" },
+        { id: "sachenrecht", titel: "Sachenrecht" },
+      ] },
+      { id: "G4c", name: "Handelsrecht", themen: [{ id: "hgb", titel: "Kaufmann, Register, Prokura" }] },
+    ],
   },
   {
-    id: "G5", name: "Principles of Economics", kurz: "VWL", lp: 5, farbe: "g5",
-    teile: [{ id: "G5", name: "Economics", themen: [
-      { id: "mikro", titel: "Mikro: Markt, Haushalt, Elastizitäten" },
-      { id: "makro", titel: "Makro: VGR/BIP, Konjunktur, Wachstum, IS-LM/AS-AD" },
-    ] }],
+    id: "G5", name: "Principles of Economics", kurz: "Economics", lp: 5, klausur: 120, farbe: "g5",
+    teile: [
+      { id: "G5a", name: "Mikroökonomik", themen: [
+        { id: "vwl-grundlagen", titel: "Knappheit & komparativer Vorteil" },
+        { id: "markt", titel: "Angebot & Nachfrage" },
+        { id: "elastizitaet", titel: "Elastizität & Wohlfahrt" },
+        { id: "haushalt", titel: "Haushaltstheorie" },
+        { id: "marktformen", titel: "Monopol, Wettbewerb, Marktversagen" },
+      ] },
+      { id: "G5b", name: "Makroökonomik", themen: [
+        { id: "vgr", titel: "BIP & Inflation messen" },
+        { id: "islm", titel: "Multiplikator & IS-LM" },
+        { id: "asad", titel: "AS-AD & Konjunktur" },
+        { id: "wachstum", titel: "Wachstum & Staat" },
+      ] },
+    ],
   },
 ];
 
